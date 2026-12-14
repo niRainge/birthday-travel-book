@@ -84,6 +84,12 @@
     .hero h1 span { color: var(--pink); }
     .hero-copy { max-width: 400px; margin-bottom: 26px; color: #e5e3dd; font-size: 14px; }
     .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .button-secondary {
+      display: inline-flex; align-items: center; gap: 7px; border: 1px solid #f7f1e788;
+      border-radius: 999px; padding: 12px 16px; background: #101a2670; color: var(--ink);
+      font-size: 12px; cursor: pointer; backdrop-filter: blur(7px); transition: .2s;
+    }
+    .button-secondary:hover { border-color: var(--sun); color: var(--sun); transform: translateY(-2px); }
     .button {
       border: 0; border-radius: 999px; padding: 13px 20px; background: var(--coral);
       color: #271d22; font-weight: 700; font-size: 13px; cursor: pointer;
@@ -309,6 +315,62 @@
     .modal img { max-height: 76svh; width: 100%; object-fit: contain; background: #101a26; }
     .modal-caption { color: var(--muted); font-size: 11px; padding-top: 10px; }
     .modal-close { position: absolute; right: -8px; top: -42px; width: 34px; height: 34px; border: 1px solid #ffffff66; border-radius: 50%; background: #101a26; font-size: 20px; cursor: pointer; }
+    .film-modal {
+      position: fixed; z-index: 35; inset: 0; display: none; overflow: hidden;
+      align-items: center; justify-content: center; background: #07111b;
+    }
+    .film-modal.open { display: flex; }
+    .film-frame { position: absolute; inset: 0; overflow: hidden; background: #101a26; }
+    .film-image {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      object-position: center; opacity: 0; transform: scale(1.04); transition: opacity .9s ease;
+    }
+    .film-image.visible { opacity: 1; animation: film-drift 5.8s ease-out both; }
+    @keyframes film-drift { from { transform: scale(1.04) translateY(0); } to { transform: scale(1.17) translateY(-1.5%); } }
+    .film-shade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, #09131b99 0%, #09131b1a 26%, #09131b20 48%, #09131bd9 100%);
+    }
+    .film-top {
+      position: absolute; top: max(18px, env(safe-area-inset-top)); left: 20px; right: 20px;
+      display: flex; justify-content: space-between; align-items: center; color: #ffffffc9;
+      font-size: 9px; letter-spacing: .18em;
+    }
+    .film-top button, .film-control {
+      border: 1px solid #ffffff65; border-radius: 999px; background: #08131b66;
+      color: white; cursor: pointer; backdrop-filter: blur(9px);
+    }
+    .film-top button { width: 38px; height: 38px; font-size: 21px; }
+    .film-copy {
+      position: absolute; left: max(24px, calc((100vw - 760px) / 2)); right: max(24px, calc((100vw - 760px) / 2));
+      bottom: calc(132px + env(safe-area-inset-bottom)); max-width: 760px; margin-inline: auto;
+      transition: opacity .35s, transform .35s;
+    }
+    .film-copy.changing { opacity: 0; transform: translateY(8px); }
+    .film-copy .eyebrow { font-size: 9px; }
+    .film-copy h2 { font-size: clamp(32px, 8vw, 64px); margin: 8px 0 7px; text-shadow: 0 2px 18px #0008; }
+    .film-copy p { margin: 0; color: #f1eee8; font-size: 13px; text-shadow: 0 2px 12px #0009; }
+    .film-controls {
+      position: absolute; bottom: max(25px, env(safe-area-inset-bottom)); left: 20px; right: 20px;
+      display: flex; align-items: center; gap: 9px; max-width: 760px; margin-inline: auto;
+    }
+    .film-control { padding: 9px 13px; font-size: 10px; white-space: nowrap; }
+    .film-control:hover { border-color: var(--sun); color: var(--sun); }
+    .film-counter { color: #ffffffbd; font-size: 10px; white-space: nowrap; margin-left: auto; }
+    .film-progress { position: absolute; height: 2px; left: 20px; right: 20px; bottom: max(17px, calc(env(safe-area-inset-bottom) - 8px)); max-width: 760px; margin-inline: auto; background: #ffffff55; }
+    .film-progress span { display: block; width: 0; height: 100%; background: var(--sun); transition: width .45s ease; }
+    .film-end-actions { display: none; gap: 9px; margin-top: 20px; }
+    .film-modal.ended .film-end-actions { display: flex; }
+    .film-modal.ended .film-controls { display: flex; justify-content: center; }
+    .film-modal.ended #film-pause, .film-modal.ended #film-next, .film-modal.ended .film-counter { display: none; }
+    .film-modal.ended .film-copy { bottom: 50%; transform: translateY(50%); text-align: center; }
+    .film-modal.ended .film-copy h2 { color: var(--pink); }
+    .music-toggle {
+      position: fixed; z-index: 18; right: 16px; bottom: max(16px, env(safe-area-inset-bottom));
+      display: none; border: 1px solid #f5d58b7a; border-radius: 999px; padding: 9px 13px;
+      color: var(--sun); background: #101a26df; backdrop-filter: blur(10px); font-size: 10px; cursor: pointer;
+    }
+    .music-toggle.visible { display: inline-flex; align-items: center; gap: 6px; }
     .toast { position: fixed; z-index: 40; bottom: 24px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 9px 14px; border-radius: 99px; background: #f5d58b; color: #1b2530; font-size: 11px; transition: .3s; white-space: nowrap; }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
     .confetti { position: fixed; z-index: 25; top: -10px; width: 7px; height: 10px; pointer-events: none; animation: fall 2.8s linear forwards; }
@@ -322,6 +384,13 @@
       .hero-stamp { top: 15%; width: 68px; font-size: 8px; right: 18px; }
       .hero-stamp b { font-size: 18px; }
       .hero-copy { max-width: 320px; }
+      .hero-actions { gap: 10px; }
+      .button-secondary { padding: 11px 13px; font-size: 11px; }
+      .film-copy { left: 22px; right: 22px; bottom: calc(136px + env(safe-area-inset-bottom)); }
+      .film-copy p { font-size: 12px; }
+      .film-controls { left: 14px; right: 14px; gap: 6px; }
+      .film-control { padding: 9px 10px; font-size: 9px; }
+      .film-counter { font-size: 9px; }
       section { padding: 68px 0; }
       .opening { grid-template-columns: 1fr; gap: 19px; }
       .opening-photo, .opening-photo img { min-height: 390px; max-height: 54svh; }
@@ -386,9 +455,10 @@
       <div class="wrap hero-content">
         <span class="eyebrow">A LITTLE BOOK FOR MY FAVORITE PERSON</span>
         <h1 id="hero-title">今天，<br><span>主角是你。</span></h1>
-        <p class="hero-copy">这里有一些我们的旧照片、没兑现的旅行，和一个努力不把手工做得太丑的男朋友。</p>
+        <p class="hero-copy">这里有一些我们的旧照片、还没去过的海，和一个努力不把手工做得太丑的男朋友。</p>
         <div class="hero-actions">
-          <a class="button" href="#opening">开始今天的专属放映 <span aria-hidden="true">→</span></a>
+          <button class="button" id="start-film">▶ 播放生日短片</button>
+          <a class="button-secondary" href="#opening">或者，慢慢翻照片 <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="#chapters">先偷看目录</a>
         </div>
       </div>
@@ -657,6 +727,34 @@
       <div class="modal-caption" id="modal-caption"></div>
     </div>
   </div>
+  <div class="film-modal" id="film-modal" role="dialog" aria-modal="true" aria-label="生日短片放映">
+    <div class="film-frame">
+      <img class="film-image" id="film-image-a" alt="">
+      <img class="film-image" id="film-image-b" alt="">
+      <div class="film-shade"></div>
+      <div class="film-top">
+        <span>专属放映 · 生日特别版</span>
+        <button id="film-close" aria-label="关闭生日短片">×</button>
+      </div>
+      <div class="film-copy" id="film-copy" aria-live="polite">
+        <span class="eyebrow" id="film-kicker">OUR LITTLE FILM</span>
+        <h2 id="film-title">今天，主角是你。</h2>
+        <p id="film-description">准备好播放我们的回忆了吗？</p>
+        <div class="film-end-actions">
+          <button class="film-control" id="film-replay">↻ 再看一次</button>
+          <button class="film-control" id="film-return">继续逛生日册</button>
+        </div>
+      </div>
+      <div class="film-controls">
+        <button class="film-control" id="film-pause">Ⅱ 暂停</button>
+        <button class="film-control" id="film-sound">♫ 关闭配乐</button>
+        <button class="film-control" id="film-next">跳过这一幕 →</button>
+        <span class="film-counter" id="film-counter">01 / 12</span>
+      </div>
+      <div class="film-progress" aria-hidden="true"><span id="film-progress"></span></div>
+    </div>
+  </div>
+  <button class="music-toggle" id="music-toggle" aria-label="开启背景音乐">♫ 开启背景音乐</button>
   <div class="toast" id="toast" role="status"></div>
 
   <script>
@@ -838,6 +936,187 @@
       }
     }
     $("#confetti-button").addEventListener("click", () => releaseConfetti(75));
+
+    const filmScenes = [
+      { src: "assets/c4c05c2633349f84bc77dff6b009e10e.jpg", alt: "一起去海边的照片", kicker: "OUR FIRST SEA MEMORY", title: "先从一片海说起", description: "这次一起去过了。以后还要去很多次。" },
+      { src: "assets/f4574a5242e665d69bcaea1c930fe64a.jpg", alt: "刚在一起时的亲密合照", kicker: "THE BEGINNING", title: "热恋刚刚开始", description: "相册里的证据不少，当事人目前仍然认可。" },
+      { src: "assets/031e2341837c5ef908c25f37f4eca13b.jpg", alt: "第一次一起拍的大头贴", kicker: "FIRST PHOTO BOOTH", title: "第一次拍大头贴", description: "四格太少，给后续拍贴留点空间。" },
+      { src: "assets/ed7b4ff0379ccb0e19b36daf86836471.jpg", alt: "第一次一起去 KTV 的合照", kicker: "KTV DEBUT", title: "麦霸登场", description: "主唱：我。评审：老婆。结果：本人感觉发挥稳定。" },
+      { src: "assets/c411a1e23db3d171a4680630a143d16d.jpg", alt: "麦当劳里摸女朋友的头", kicker: "A VERY NORMAL DATE", title: "摸摸我家宝宝的头", description: "羽绒服是宝宝送的；摸摸头是顺手的。" },
+      { src: "assets/9638f84fa11552569c78d49454af35a6.jpg", alt: "戴着一起 DIY 戒指的夜间牵手", kicker: "MADE BY US", title: "一枚 DIY 戒指", description: "戴着它，继续把普通夜晚过成纪念日。" },
+      { src: "assets/7f6fb5c0806ae3c1223e508283d80b8b.jpg", alt: "女朋友戴着第一条亲手织的围巾", kicker: "HANDMADE · NO. 01", title: "张飞穿针", description: "难度拉满，诚意也拉满。针脚的意见保留。" },
+      { src: "assets/2811878f2cd190b1356820b2ef3fca8b.jpg", alt: "第一次一起 DIY 的陶瓷杯", kicker: "DIY DATE · NO. 01", title: "两只个性陶瓷杯", description: "作品不必标准化，反正是一起做的。" },
+      { src: "assets/09b7f88e9dc3e3559b3fd7fcf47aba37.jpg", alt: "老婆送的第一件礼物：Kuromi 球衣", kicker: "FIRST GIFT FROM YOU", title: "她送的第一份礼物", description: "Kuromi、7 号，还有一件一直记得的小事。" },
+      { src: "assets/15e0628da35e562f7b3c966715c981d5.jpg", alt: "第一次亲手做给女朋友的风琴本", kicker: "HANDMADE · NO. 02", title: "第一本风琴本", description: "手工经验值继续增加，收藏期限暂定永久。" },
+      { src: "assets/fa16012e92cb160030ab85ff29877963.jpg", alt: "夜色海边的 kiss", kicker: "SEA KISS", title: "海边 kiss", description: "下一站还没定；下一次一起去海边，已经安排上了。" },
+      { src: "assets/11dde62d70ed769695526fe4b71dd771.jpg", alt: "AI 创意合成的童年图，并非真实合照", kicker: "A LITTLE TIME MACHINE · AI IMAGE", title: "如果小时候就认识", description: "错过的生日没法倒带，以后的生日我们一起过。" }
+    ];
+    const filmModal = $("#film-modal");
+    const filmLayers = [$("#film-image-a"), $("#film-image-b")];
+    const FILM_SCENE_DURATION = 4500;
+    let activeFilmLayer = -1;
+    let currentFilmScene = 0;
+    let filmTimer = null;
+    let copyTimer = null;
+    let filmPaused = false;
+    let audioContext = null;
+    let musicGain = null;
+    let musicTimer = null;
+    let musicEnabled = false;
+    let musicNoteIndex = 0;
+    const melody = [392, 523.25, 440, 392, 329.63, 392, 523.25, 587.33, 523.25, 440, 392, 329.63];
+
+    function updateMusicControls() {
+      $("#music-toggle").classList.add("visible");
+      $("#music-toggle").textContent = musicEnabled ? "♫ 配乐播放中" : "♫ 开启背景音乐";
+      $("#music-toggle").setAttribute("aria-label", musicEnabled ? "关闭背景音乐" : "开启背景音乐");
+      $("#film-sound").textContent = musicEnabled ? "♫ 关闭配乐" : "♫ 开启配乐";
+    }
+
+    function playMusicNote(frequency, duration = .9, volume = .075) {
+      if (!audioContext || !musicGain) return;
+      const oscillator = audioContext.createOscillator();
+      const envelope = audioContext.createGain();
+      const now = audioContext.currentTime;
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, now);
+      envelope.gain.setValueAtTime(.0001, now);
+      envelope.gain.linearRampToValueAtTime(volume, now + .08);
+      envelope.gain.exponentialRampToValueAtTime(.0001, now + duration);
+      oscillator.connect(envelope);
+      envelope.connect(musicGain);
+      oscillator.start(now);
+      oscillator.stop(now + duration + .05);
+    }
+
+    function playMusicTick() {
+      const frequency = melody[musicNoteIndex % melody.length];
+      playMusicNote(frequency, 1.05, .07);
+      if (musicNoteIndex % 4 === 0) playMusicNote(frequency / 2, 1.8, .025);
+      musicNoteIndex++;
+    }
+
+    async function setMusicEnabled(enabled) {
+      if (enabled && !audioContext) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          showToast("这个浏览器不支持网页配乐，请换浏览器打开。");
+          return;
+        }
+        audioContext = new AudioContextClass();
+        musicGain = audioContext.createGain();
+        musicGain.gain.value = 0;
+        musicGain.connect(audioContext.destination);
+      }
+
+      if (enabled) {
+        await audioContext.resume();
+        musicGain.gain.setTargetAtTime(.46, audioContext.currentTime, .35);
+        musicEnabled = true;
+        if (!musicTimer) {
+          playMusicTick();
+          musicTimer = window.setInterval(playMusicTick, 720);
+        }
+      } else {
+        musicEnabled = false;
+        if (musicTimer) window.clearInterval(musicTimer);
+        musicTimer = null;
+        if (audioContext && musicGain) musicGain.gain.setTargetAtTime(0, audioContext.currentTime, .2);
+      }
+      updateMusicControls();
+    }
+
+    async function showFilmScene(index) {
+      window.clearTimeout(filmTimer);
+      if (index >= filmScenes.length) {
+        filmModal.classList.add("ended");
+        $("#film-kicker").textContent = "TO BE CONTINUED";
+        $("#film-title").textContent = "生日快乐，老婆。";
+        $("#film-description").textContent = "下一集：好多海、好多生日，还有很多普通但开心的日子。";
+        $("#film-counter").textContent = `${filmScenes.length} / ${filmScenes.length}`;
+        $("#film-progress").style.width = "100%";
+        return;
+      }
+
+      currentFilmScene = index;
+      const scene = filmScenes[index];
+      const nextLayerIndex = activeFilmLayer === 0 ? 1 : 0;
+      const nextLayer = filmLayers[nextLayerIndex];
+      nextLayer.src = scene.src;
+      nextLayer.alt = scene.alt;
+      await nextLayer.decode();
+      if (!filmModal.classList.contains("open") || currentFilmScene !== index) return;
+
+      nextLayer.classList.remove("visible");
+      requestAnimationFrame(() => nextLayer.classList.add("visible"));
+      if (activeFilmLayer !== -1) filmLayers[activeFilmLayer].classList.remove("visible");
+      activeFilmLayer = nextLayerIndex;
+
+      const copy = $("#film-copy");
+      copy.classList.add("changing");
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        $("#film-kicker").textContent = scene.kicker;
+        $("#film-title").textContent = scene.title;
+        $("#film-description").textContent = scene.description;
+        copy.classList.remove("changing");
+      }, 220);
+
+      $("#film-counter").textContent = `${String(index + 1).padStart(2, "0")} / ${filmScenes.length}`;
+      const filmProgress = $("#film-progress");
+      filmProgress.style.transition = "none";
+      filmProgress.style.width = `${(index / filmScenes.length) * 100}%`;
+      requestAnimationFrame(() => {
+        filmProgress.style.transition = `width ${FILM_SCENE_DURATION}ms linear`;
+        filmProgress.style.width = `${((index + 1) / filmScenes.length) * 100}%`;
+      });
+      $("#film-pause").textContent = "Ⅱ 暂停";
+      filmTimer = window.setTimeout(() => showFilmScene(index + 1), FILM_SCENE_DURATION);
+    }
+
+    async function startFilm() {
+      window.clearTimeout(filmTimer);
+      filmModal.classList.remove("ended", "paused");
+      filmModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      filmPaused = false;
+      currentFilmScene = 0;
+      activeFilmLayer = -1;
+      filmLayers.forEach(layer => layer.classList.remove("visible"));
+      await setMusicEnabled(true);
+      await showFilmScene(0);
+    }
+
+    function closeFilm() {
+      window.clearTimeout(filmTimer);
+      filmModal.classList.remove("open", "ended", "paused");
+      document.body.style.overflow = "";
+      $("#start-film").focus();
+    }
+
+    $("#start-film").addEventListener("click", startFilm);
+    $("#film-close").addEventListener("click", closeFilm);
+    $("#film-return").addEventListener("click", closeFilm);
+    $("#film-replay").addEventListener("click", startFilm);
+    $("#film-next").addEventListener("click", () => showFilmScene(currentFilmScene + 1));
+    $("#film-pause").addEventListener("click", async () => {
+      filmPaused = !filmPaused;
+      if (filmPaused) {
+        window.clearTimeout(filmTimer);
+        filmModal.classList.add("paused");
+        $("#film-pause").textContent = "▶ 继续";
+        await setMusicEnabled(false);
+      } else {
+        filmModal.classList.remove("paused");
+        await setMusicEnabled(true);
+        await showFilmScene(currentFilmScene);
+      }
+    });
+    $("#film-sound").addEventListener("click", () => setMusicEnabled(!musicEnabled));
+    $("#music-toggle").addEventListener("click", () => setMusicEnabled(!musicEnabled));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && filmModal.classList.contains("open")) closeFilm();
+    });
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.body.classList.add("reduced-motion");
   </script>
