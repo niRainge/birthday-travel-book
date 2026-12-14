@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a26">
+  <meta name="description" content="一份只属于你们的生日旅行手册：有回忆、有小礼物，还有很多还没一起去过的海。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23101a26'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='42' fill='%23ff8e83'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+  <title>今天，主角是你｜生日旅行手册</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f7f1e7;
+      --muted: #b6bdc2;
+      --night: #101a26;
+      --night-2: #172635;
+      --coral: #ff8e83;
+      --pink: #f6b9b1;
+      --sun: #f5d58b;
+      --sea: #91d3d0;
+      --line: rgba(247, 241, 231, .16);
+      --serif: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(63, 107, 124, .18), transparent 34rem),
+        radial-gradient(ellipse at 87% 48%, rgba(122, 76, 80, .16), transparent 30rem),
+        var(--night);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .grain {
+      position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: .055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    }
+    .topbar {
+      position: fixed; z-index: 15; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: max(12px, env(safe-area-inset-top)) 22px 12px;
+      background: linear-gradient(180deg, rgba(16, 26, 38, .93), rgba(16, 26, 38, .58));
+      backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .brand { display: flex; gap: 10px; align-items: center; font-size: 12px; letter-spacing: .13em; }
+    .brand-mark { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid #f5d58b88; border-radius: 50%; color: var(--sun); }
+    .topbar a:last-child { color: var(--sun); font-size: 12px; }
+    .progress { position: fixed; z-index: 16; top: 0; left: 0; width: 0; height: 2px; background: var(--coral); }
+
+    main { padding-bottom: 70px; }
+    .wrap { width: min(100% - 40px, 1040px); margin-inline: auto; }
+    .hero {
+      min-height: 100svh; position: relative; display: grid; align-items: end;
+      padding: 112px 0 66px; overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(10,18,27,.02) 0%, rgba(10,18,27,.10) 38%, #101a26 91%),
+        url("assets/fa16012e92cb160030ab85ff29877963.jpg") center 35% / cover no-repeat;
+    }
+    .hero::before {
+      content: ""; position: absolute; width: 62vw; aspect-ratio: 1; border-radius: 50%;
+      right: -25vw; top: 12%; background: rgba(255, 142, 131, .13); filter: blur(50px);
+    }
+    .hero::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+      background: linear-gradient(0deg, var(--night), transparent);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow { color: var(--sun); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      margin: 18px 0 14px; max-width: 680px; font-family: var(--serif);
+      font-size: clamp(42px, 11vw, 88px); font-weight: 500; line-height: 1.1; letter-spacing: .02em;
+    }
+    .hero h1 span { color: var(--pink); }
+    .hero-copy { max-width: 400px; margin-bottom: 26px; color: #e5e3dd; font-size: 14px; }
+    .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .button {
+      border: 0; border-radius: 999px; padding: 13px 20px; background: var(--coral);
+      color: #271d22; font-weight: 700; font-size: 13px; cursor: pointer;
+      box-shadow: 0 8px 26px #ff8e8330; transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #ffa49a; }
+    .text-link { font-size: 12px; color: #f1e8db; border-bottom: 1px solid #f1e8db66; padding-bottom: 3px; }
+    .hero-stamp {
+      position: absolute; z-index: 2; right: max(22px, calc((100vw - 1040px) / 2));
+      top: 22%; width: 84px; aspect-ratio: 1; border: 1px solid #f5d58b88; border-radius: 50%;
+      display: grid; place-content: center; text-align: center; color: var(--sun); font-size: 10px;
+      transform: rotate(12deg); line-height: 1.4; background: #101a2670; backdrop-filter: blur(5px);
+    }
+    .hero-stamp b { font-size: 21px; font-weight: 400; }
+    .scroll-cue { position: absolute; z-index: 2; right: 21px; bottom: 33px; color: #ffffff9e; font-size: 10px; writing-mode: vertical-rl; letter-spacing: .2em; }
+
+    section { padding: 88px 0; position: relative; }
+    .section-head { margin-bottom: 32px; }
+    .section-head .eyebrow { margin-bottom: 9px; display: block; }
+    h2 { font-family: var(--serif); font-size: clamp(30px, 8vw, 54px); line-height: 1.16; font-weight: 500; margin-bottom: 12px; }
+    .section-intro { max-width: 540px; color: var(--muted); font-size: 14px; }
+    .section-number { color: #f5d58b77; font-family: var(--serif); font-size: 12px; letter-spacing: .18em; }
+    .rule { width: 42px; height: 1px; background: var(--coral); margin: 19px 0; }
+
+    .opening {
+      display: grid; grid-template-columns: 1.04fr .96fr; gap: 34px; align-items: center;
+    }
+    .opening-photo { position: relative; min-height: 440px; border-radius: 3px; overflow: hidden; }
+    .opening-photo img { width: 100%; height: 100%; min-height: 440px; object-fit: cover; object-position: center; filter: saturate(.83); }
+    .opening-photo::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #0d1723bb); }
+    .photo-tag { position: absolute; z-index: 1; bottom: 19px; left: 19px; color: white; font-size: 11px; letter-spacing: .12em; }
+    .opening-note { padding: 20px 0; }
+    .opening-note blockquote { font-family: var(--serif); font-size: clamp(21px, 5vw, 32px); line-height: 1.55; margin: 22px 0; }
+    .opening-note blockquote span { color: var(--pink); }
+    .microcopy { color: var(--muted); font-size: 12px; }
+    .entry-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .entry-pills a { border: 1px solid var(--line); padding: 7px 12px; border-radius: 99px; font-size: 11px; color: #e8dfd3; transition: .2s; }
+    .entry-pills a:hover { border-color: var(--coral); color: var(--pink); }
+
+    .chapter { background: linear-gradient(180deg, transparent, #1d2b37 12%, #1d2b37 90%, transparent); }
+    .timeline { position: relative; margin-top: 45px; }
+    .timeline::before { content: ""; position: absolute; top: 14px; bottom: 22px; left: 12px; width: 1px; background: linear-gradient(var(--coral), #f5d58b44, transparent); }
+    .moment { display: grid; grid-template-columns: 26px 1fr; gap: 15px; padding-bottom: 32px; position: relative; }
+    .moment-dot { width: 9px; height: 9px; border: 2px solid var(--coral); border-radius: 50%; background: var(--night-2); margin: 8px 0 0 8px; box-shadow: 0 0 0 5px #ff8e8315; }
+    .moment-card { display: grid; grid-template-columns: minmax(100px, 180px) 1fr; gap: 17px; align-items: center; padding: 13px; border: 1px solid #ffffff13; background: #101a2675; }
+    .moment-card img { width: 100%; height: 125px; object-fit: cover; }
+    .moment-card h3 { margin: 0 0 5px; font-family: var(--serif); font-size: 19px; font-weight: 500; }
+    .moment-card p { color: var(--muted); font-size: 12px; margin: 0; }
+    .moment-card .tag { color: var(--sun); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; }
+    .photo-card {
+      position: relative; grid-column: span 6; height: 220px; overflow: hidden; padding: 0;
+      border: 1px solid #ffffff17; background: #1b2b39; cursor: pointer; text-align: left;
+    }
+    .photo-card:nth-child(1), .photo-card:nth-child(6), .photo-card:nth-child(11) { grid-column: span 7; height: 295px; }
+    .photo-card:nth-child(2), .photo-card:nth-child(7), .photo-card:nth-child(12) { grid-column: span 5; height: 295px; }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .4s; filter: saturate(.88); }
+    .photo-card:hover img { transform: scale(1.05); filter: saturate(1.08); }
+    .photo-card::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #101a26c9); }
+    .photo-card span { position: absolute; z-index: 1; bottom: 13px; left: 14px; font-size: 11px; letter-spacing: .04em; }
+    .photo-card .expand { position: absolute; z-index: 1; right: 12px; top: 12px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #101a2688; color: white; font-size: 16px; }
+    .gallery-foot { text-align: center; color: var(--muted); font-size: 11px; margin-top: 17px; }
+
+    .side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .artifact {
+      min-height: 290px; padding: 14px; border: 1px solid #ffffff19; background: linear-gradient(145deg, #253542, #172431);
+      display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
+    }
+    .artifact img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .78; transition: transform .5s; }
+    .artifact:hover img { transform: scale(1.04); }
+    .artifact::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, #101a26e8); }
+    .artifact > *:not(img) { position: relative; z-index: 1; }
+    .artifact-label { align-self: flex-start; font-size: 9px; letter-spacing: .14em; color: var(--sun); border: 1px solid #f5d58b77; padding: 5px 8px; background: #101a2680; }
+    .artifact h3 { font-family: var(--serif); font-size: 20px; line-height: 1.3; font-weight: 500; margin: auto 0 3px; }
+    .artifact p { color: #e1ded8; font-size: 11px; margin: 0; }
+    .craft-section { background: #172431; }
+    .craft-detail { margin-top: 24px; padding: 17px 18px; border-left: 2px solid var(--coral); background: #101a2677; color: #e9e2d7; font-family: var(--serif); font-size: 16px; }
+    .craft-detail small { display: block; color: var(--muted); font: 11px/1.6 sans-serif; margin-top: 7px; }
+    .relic-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 28px; }
+    .relic { border-top: 1px solid var(--line); padding-top: 10px; }
+    .relic img { width: 100%; aspect-ratio: 1.15; object-fit: cover; margin-bottom: 9px; }
+    .relic b { display: block; font-size: 11px; font-weight: 500; }
+    .relic span { color: var(--muted); font-size: 10px; }
+
+    .dream-section { overflow: hidden; }
+    .dream-section::before { content: ""; position: absolute; width: 100vw; height: 390px; bottom: -180px; left: 0; background: radial-gradient(ellipse, #3a7d8c35, transparent 70%); pointer-events: none; }
+    .map-card { border: 1px solid #ffffff18; background: #172633; padding: 18px; }
+    .map-topline { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); margin-bottom: 17px; }
+    .map-topline strong { color: var(--sea); font-weight: 500; }
+    .map-visual { position: relative; height: 150px; overflow: hidden; background: radial-gradient(ellipse at 40% 45%, #427b82, #1e4352 50%, #132b3a); border-radius: 2px; margin-bottom: 13px; }
+    .map-visual::before, .map-visual::after { content: ""; position: absolute; width: 140%; height: 90px; left: -20%; border: 1px solid #b2e3d455; border-radius: 50%; transform: rotate(-8deg); }
+    .map-visual::before { top: 22px; }
+    .map-visual::after { top: 47px; transform: rotate(8deg); }
+    .map-dot { position: absolute; z-index: 1; width: 8px; height: 8px; background: var(--sun); border-radius: 50%; box-shadow: 0 0 12px var(--sun); }
+    .map-dot.one { top: 40%; left: 24%; } .map-dot.two { top: 54%; left: 49%; } .map-dot.three { top: 30%; left: 73%; }
+    .map-caption { position: absolute; z-index: 2; bottom: 11px; left: 13px; color: #f3efe3; font-family: var(--serif); font-size: 16px; }
+    .destination-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .destination {
+      position: relative; min-height: 128px; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; padding: 12px; border: 1px solid #ffffff16; background: linear-gradient(135deg, #386875, #203b4a 70%);
+      text-align: left; cursor: pointer; transition: transform .2s, border-color .2s;
+    }
+    .destination:nth-child(2n) { background: linear-gradient(135deg, #7d6865, #3b4149 72%); }
+    .destination:nth-child(3n) { background: linear-gradient(135deg, #486978, #203a48 72%); }
+    .destination:hover { transform: translateY(-2px); }
+    .destination.selected { border-color: var(--sun); }
+    .destination .dest-emoji { font-size: 19px; }
+    .destination strong { font-family: var(--serif); font-weight: 500; font-size: 15px; line-height: 1.2; }
+    .destination small { color: #e0e3de; font-size: 9px; }
+    .destination .stamp { position: absolute; right: 8px; top: 8px; padding: 3px 6px; border: 1px solid #fff8; border-radius: 99px; font-size: 8px; background: #12222c77; }
+    .destination.selected .stamp { color: var(--sun); border-color: var(--sun); }
+    .trip-summary { margin: 14px 0 0; font-size: 11px; color: var(--sea); min-height: 18px; }
+    .trip-joke { text-align: center; font-family: var(--serif); font-size: clamp(18px, 5vw, 25px); margin: 27px 0 0; color: #e8e4dc; }
+    .trip-joke em { color: var(--pink); font-style: normal; }
+    .future-home {
+      display: grid; grid-template-columns: 1fr 54px 1fr; align-items: center; gap: 8px;
+      margin-top: 16px; padding: 14px; border: 1px solid #ffffff19; background: #101a2675;
+    }
+    .home-stop { min-height: 108px; display: flex; flex-direction: column; justify-content: center; padding: 10px; background: #233642; }
+    .home-stop:last-child { background: linear-gradient(155deg, #324e5a, #263b47); border: 1px solid #91d3d044; }
+    .home-stop span { font-size: 19px; }
+    .home-stop b { font-family: var(--serif); font-size: 13px; font-weight: 500; margin-top: 5px; }
+    .home-stop small { font-size: 9px; color: var(--muted); }
+    .home-arrow { text-align: center; color: var(--sun); font-size: 20px; }
+    .home-caption { grid-column: 1 / -1; color: var(--muted); font-size: 10px; text-align: center; margin: 3px 0 0; }
+
+    .interactive-section { background: linear-gradient(180deg, #172431, #202d38 75%, #172431); }
+    .gift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .scratch-card { position: relative; min-height: 155px; border: 1px solid #f5d58b55; background: linear-gradient(150deg, #35414a, #202c36); overflow: hidden; }
+    .scratch-card .reward {
+      position: absolute; inset: 0; padding: 12px 9px; display: grid; align-content: center; justify-items: center;
+      text-align: center; color: var(--ink);
+    }
+    .reward .gift-icon { font-size: 23px; margin-bottom: 5px; }
+    .reward b { font-family: var(--serif); font-size: 14px; font-weight: 500; }
+    .reward small { color: #c6c7c1; font-size: 9px; margin-top: 4px; }
+    .scratch-card canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+    .scratch-hint { color: var(--muted); font-size: 10px; text-align: center; margin: 13px 0 0; }
+    .lottery {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 15px;
+      border: 1px solid #ffffff18; padding: 16px; margin-top: 25px; background: #101a2675;
+    }
+    .lottery h3 { margin: 0 0 3px; font-family: var(--serif); font-weight: 500; font-size: 17px; }
+    .lottery p { margin: 0; color: var(--muted); font-size: 10px; }
+    .lottery button { width: 60px; height: 60px; border: 1px solid var(--sun); border-radius: 50%; background: #f5d58b18; color: var(--sun); font-size: 23px; cursor: pointer; transition: transform .5s; }
+    .lottery button:hover { transform: rotate(35deg); }
+    .prize-result { grid-column: 1 / -1; color: var(--pink); font-size: 12px; min-height: 18px; }
+
+    .childhood { background: #121e2a; }
+    .childhood-layout { display: grid; grid-template-columns: .95fr 1.05fr; gap: 20px; align-items: center; }
+    .childhood-photo { position: relative; }
+    .childhood-photo img { width: 100%; max-height: 530px; object-fit: cover; object-position: top; }
+    .ai-badge { position: absolute; top: 10px; left: 10px; padding: 5px 8px; color: #181c20; background: var(--sun); font-size: 9px; letter-spacing: .08em; }
+    .childhood-copy { font-family: var(--serif); font-size: 19px; line-height: 1.75; }
+    .childhood-copy p { margin: 0 0 12px; }
+    .childhood-copy small { display: block; color: var(--muted); font: 11px/1.7 sans-serif; }
+    .childhood-copy .button { margin-top: 18px; }
+    .wish-reveal { display: none; margin-top: 14px; padding: 13px; border: 1px dashed #f5d58b66; color: var(--sun); font-size: 12px; }
+    .wish-reveal.show { display: block; animation: appear .5s ease both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .notes-section { overflow: hidden; }
+    .notes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .note {
+      min-height: 115px; padding: 12px 10px; border: 1px solid #ffffff20; color: #1b2731;
+      background: #f3d9a7; text-align: left; cursor: pointer; transform: rotate(-1deg); transition: .25s;
+    }
+    .note:nth-child(2n) { background: #e6b9b6; transform: rotate(1.5deg); }
+    .note:nth-child(3n) { background: #bfd9d0; transform: rotate(-.5deg); }
+    .note:hover { transform: translateY(-4px) rotate(0); }
+    .note .tear { display: block; font-size: 9px; opacity: .65; margin-bottom: 9px; }
+    .note strong { display: block; font-family: var(--serif); font-size: 13px; font-weight: 500; line-height: 1.35; }
+    .note.done { opacity: .48; }
+    .cake-stage { min-height: 205px; margin-top: 26px; display: grid; place-items: center; border: 1px dashed #ffffff22; background: #ffffff05; transition: .5s; }
+    .cake-stage.complete { border-color: #f5d58b88; background: radial-gradient(ellipse, #f5d58b17, transparent 65%); }
+    .cake { opacity: 0; transform: translateY(20px) scale(.8); transition: .8s cubic-bezier(.2,.8,.2,1); text-align: center; }
+    .cake-stage.complete .cake { opacity: 1; transform: translateY(0) scale(1); }
+    .cake-graphic { font-size: 66px; line-height: 1.2; filter: drop-shadow(0 8px 15px #f5d58b33); }
+    .cake h3 { margin: 5px 0 0; font-family: var(--serif); font-weight: 500; color: var(--sun); font-size: 19px; }
+    .cake p { color: var(--muted); font-size: 10px; margin: 4px 0 0; }
+    .cake-placeholder { color: var(--muted); text-align: center; font-size: 11px; padding: 10px; }
+    .cake-stage.complete .cake-placeholder { display: none; }
+
+    .sticker-area { display: flex; justify-content: center; align-items: center; gap: 9px; margin-top: 27px; }
+    .sticker {
+      width: 65px; height: 65px; border: 1px solid #ffffff1b; border-radius: 50%; background: #1d2c39;
+      display: grid; place-items: center; cursor: pointer; transition: transform .2s, border .2s;
+    }
+    .sticker:hover { transform: translateY(-5px) rotate(-5deg); border-color: var(--sun); }
+    .sticker span { font-size: 23px; line-height: 1; }
+    .sticker small { display: block; font-size: 8px; color: var(--muted); margin-top: 3px; }
+    .sticker-message { text-align: center; min-height: 24px; color: var(--pink); font-size: 11px; margin-top: 12px; }
+    .kiss-heart { position: fixed; z-index: 21; pointer-events: none; font-size: 22px; animation: floatup 1.3s ease-out forwards; }
+    @keyframes floatup { to { transform: translateY(-90px) scale(1.5); opacity: 0; } }
+
+    .finale {
+      min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 95px 0 110px;
+      background: radial-gradient(ellipse at 50% 70%, #cb8c7924, transparent 55%);
+    }
+    .finale-inner { max-width: 600px; }
+    .finale h2 { margin: 13px 0; }
+    .finale p { color: #d3d2cb; font-size: 13px; max-width: 440px; margin: 0 auto 20px; }
+    .finale .signature { color: var(--pink); font-family: var(--serif); font-size: 19px; }
+    .footer { padding: 17px 20px max(22px, env(safe-area-inset-bottom)); text-align: center; color: #8d999e; font-size: 9px; border-top: 1px solid #ffffff10; letter-spacing: .08em; }
+
+    .modal {
+      position: fixed; z-index: 30; inset: 0; display: none; align-items: center; justify-content: center;
+      padding: 20px; background: #08111bd9; backdrop-filter: blur(12px);
+    }
+    .modal.open { display: flex; }
+    .modal-box { width: min(100%, 560px); position: relative; }
+    .modal img { max-height: 76svh; width: 100%; object-fit: contain; background: #101a26; }
+    .modal-caption { color: var(--muted); font-size: 11px; padding-top: 10px; }
+    .modal-close { position: absolute; right: -8px; top: -42px; width: 34px; height: 34px; border: 1px solid #ffffff66; border-radius: 50%; background: #101a26; font-size: 20px; cursor: pointer; }
+    .toast { position: fixed; z-index: 40; bottom: 24px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 9px 14px; border-radius: 99px; background: #f5d58b; color: #1b2530; font-size: 11px; transition: .3s; white-space: nowrap; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .confetti { position: fixed; z-index: 25; top: -10px; width: 7px; height: 10px; pointer-events: none; animation: fall 2.8s linear forwards; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(600deg); opacity: 0; } }
+    .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 34px, 520px); }
+      .topbar { padding-inline: 17px; }
+      .hero { min-height: 93svh; padding-bottom: 58px; background-position: 54% center; }
+      .hero-stamp { top: 15%; width: 68px; font-size: 8px; right: 18px; }
+      .hero-stamp b { font-size: 18px; }
+      .hero-copy { max-width: 320px; }
+      section { padding: 68px 0; }
+      .opening { grid-template-columns: 1fr; gap: 19px; }
+      .opening-photo, .opening-photo img { min-height: 390px; max-height: 54svh; }
+      .opening-note { padding: 0; }
+      .moment { gap: 10px; }
+      .moment-card { grid-template-columns: 105px 1fr; gap: 11px; padding: 9px; }
+      .moment-card img { height: 105px; }
+      .moment-card h3 { font-size: 16px; }
+      .moment-card p { font-size: 10px; }
+      .photo-card { height: 180px; }
+      .photo-card:nth-child(1), .photo-card:nth-child(6), .photo-card:nth-child(11) { height: 230px; }
+      .photo-card:nth-child(2), .photo-card:nth-child(7), .photo-card:nth-child(12) { height: 230px; }
+      .photo-card span { font-size: 9px; left: 9px; bottom: 9px; }
+      .side-by-side { gap: 8px; }
+      .artifact { min-height: 250px; padding: 10px; }
+      .artifact h3 { font-size: 17px; }
+      .relic-row { gap: 8px; }
+      .relic b { font-size: 10px; }
+      .map-card { padding: 12px; }
+      .destination { min-height: 120px; padding: 10px; }
+      .gift-grid { gap: 6px; }
+      .scratch-card { min-height: 138px; }
+      .reward b { font-size: 12px; }
+      .reward small { font-size: 8px; }
+      .childhood-layout { grid-template-columns: 1fr; gap: 20px; }
+      .childhood-photo img { max-height: 440px; }
+      .childhood-copy { font-size: 18px; }
+      .notes-grid { gap: 7px; }
+      .note { min-height: 105px; padding: 9px 7px; }
+      .note strong { font-size: 11px; }
+      .note .tear { font-size: 8px; }
+      .sticker { width: 58px; height: 58px; }
+    }
+    @media (max-width: 370px) {
+      .photo-card, .photo-card:nth-child(n) { grid-column: span 6; height: 190px; }
+      .moment-card { grid-template-columns: 88px 1fr; }
+      .moment-card img { height: 93px; }
+      .sticker { width: 52px; height: 52px; }
+      .gift-grid { grid-template-columns: 1fr; }
+      .scratch-card { min-height: 120px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" id="progress"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="回到首页"><span class="brand-mark">♥</span><span>生日旅行手册</span></a>
+    <a href="#finale">最后一页 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stamp" aria-hidden="true">特别放映<br><b>01</b><br>只此一场</div>
+      <div class="wrap hero-content">
+        <span class="eyebrow">A LITTLE BOOK FOR MY FAVORITE PERSON</span>
+        <h1 id="hero-title">今天，<br><span>主角是你。</span></h1>
+        <p class="hero-copy">这里有一些我们的旧照片、没兑现的旅行，和一个努力不把手工做得太丑的男朋友。</p>
+        <div class="hero-actions">
+          <a class="button" href="#opening">开始今天的专属放映 <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#chapters">先偷看目录</a>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">向下翻阅 ↓</div>
+    </section>
+
+    <section id="opening">
+      <div class="wrap opening">
+        <div class="opening-photo">
+          <img src="assets/9638f84fa11552569c78d49454af35a6.jpg" alt="夜里散步时牵着手，手上戴着一起 DIY 的戒指" loading="eager">
+          <span class="photo-tag">NIGHT WALK · OUR LITTLE RITUAL</span>
+        </div>
+        <div class="opening-note">
+          <span class="section-number">开场 / 现在进行时</span>
+          <div class="rule"></div>
+          <blockquote>恋爱里重要的项目不少：<br>牵手、散步，和记得给手机<span>留够内存。</span></blockquote>
+          <p class="microcopy">下面这些照片没有按上传顺序排。它们按“看了会笑一下”的顺序，重新坐好了。</p>
+          <nav class="entry-pills" id="chapters" aria-label="网页目录">
+            <a href="#memories">回忆放映</a><a href="#craft">手作事故现场</a><a href="#sea">海边愿望</a><a href="#gifts">礼物刮刮乐</a><a href="#birthday">生日蛋糕</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="memories">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 01 · THE LITTLE THINGS</span>
+          <h2>恋爱不是大事件合集</h2>
+          <p class="section-intro">大部分时候，是把很普通的一天过得有点舍不得结束。点照片可以放大；没必要每张都写说明书。</p>
+        </div>
+        <div class="timeline">
+          <article class="moment">
+            <span class="moment-dot" aria-hidden="true"></span>
+            <div class="moment-card">
+              <img src="assets/f4574a5242e665d69bcaea1c930fe64a.jpg" alt="刚在一起时的亲密合照" loading="lazy">
+              <div><span class="tag">THE BEGINNING</span><h3>热恋刚刚开始</h3><p>那时合照多，手机内存少。至少当时是这么以为的。</p></div>
+            </div>
+          </article>
+          <article class="moment">
+            <span class="moment-dot" aria-hidden="true"></span>
+            <div class="moment-card">
+              <img src="assets/031e2341837c5ef908c25f37f4eca13b.jpg" alt="第一次一起拍大头贴的四格照片" loading="lazy">
+              <div><span class="tag">FIRST PHOTO BOOTH</span><h3>第一次拍大头贴</h3><p>四格不够拍，后来还要继续拍很多格。</p></div>
+            </div>
+          </article>
+          <article class="moment">
+            <span class="moment-dot" aria-hidden="true"></span>
+            <div class="moment-card">
+              <img src="assets/ed7b4ff0379ccb0e19b36daf86836471.jpg" alt="第一次一起去 KTV 的合照" loading="lazy">
+              <div><span class="tag">KTV DEBUT</span><h3>第一次一起去 KTV</h3><p>主唱：我。听众：老婆。征服进度：本人认为已完成。</p></div>
+            </div>
+          </article>
+          <article class="moment">
+            <span class="moment-dot" aria-hidden="true"></span>
+            <div class="moment-card">
+              <img src="assets/c411a1e23db3d171a4680630a143d16d.jpg" alt="在麦当劳摸摸戴着羽绒服的女朋友的头" loading="lazy">
+              <div><span class="tag">MCDONALD'S · 2M POV</span><h3>摸摸我家宝宝的头</h3><p>羽绒服是宝宝送的；身高优势也算一种恋爱资源。</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">THE PHOTO WALL</span>
+          <h2>美貌与现场记录</h2>
+          <p class="section-intro">有些负责证明世界第一美人，有些负责证明男朋友也确实在场。点开看看。</p>
+        </div>
+        <div class="gallery-grid" id="gallery">
+          <button class="photo-card" data-caption="世界第一美人。评审团意见高度一致。" aria-label="放大世界第一美人照片">
+            <img src="assets/7b397c3fa26bbc121cbe0f4dc1170447.jpg" alt="女朋友的近距离美照" loading="lazy"><span>世界第一美人</span><i class="expand">↗</i>
+          </button>
+          <button class="photo-card" data-caption="纯美照。狗狗滤镜申请共同署名。" aria-label="放大狗狗滤镜照片">
+            <img src="assets/439a2b248167e1ac3133e349956007c5.jpg" alt="女朋友戴狗狗滤镜的照片" loading="lazy"><span>纯美照（滤镜友情出演）</span><i class="expand">↗</i>
+          </button>
+          <button class="photo-card" data-caption="女才女貌。旁边这位负责出镜，顺便蹭点才气和颜值。" aria-label="放大复古手机框情侣照片">
+            <img src="assets/3cb95f16633830b48baf8176de2140c4.jpg" alt="复古手机框里的情侣合照" loading="lazy"><span>女才女貌</span><i class="expand">↗</i>
+          </button>
+          <button class="photo-card" data-caption="没配旁白也完全成立的一张照片。" aria-label="放大泳池边的合照">
+            <img src="assets/fa16012e92cb160030ab85ff29877963.jpg" alt="夜色中靠在一起的情侣照片" loading="lazy"><span>夜色收藏</span><i class="expand">↗</i>
+          </button>
+          <button class="photo-card" data-caption="一枚属于你们自己的小小纪念。" aria-label="放大 DIY 戒指牵手照片">
+            <img src="assets/9638f84fa11552569c78d49454af35a6.jpg" alt="一起 DIY 的戒指和夜间牵手" loading="lazy"><span>戒指已戴好，夜路继续</span><i class="expand">↗</i>
+          </button>
+          <button class="photo-card" data-caption="刚在一起时的热恋，建议列入手机相册重点保护对象。" aria-label="放大热恋照片">
+            <img src="assets/f4574a5242e665d69bcaea1c930fe64a.jpg" alt="刚在一起时的情侣合照" loading="lazy"><span>热恋初期存档</span><i class="expand">↗</i>
+          </button>
+        </div>
+        <p class="gallery-foot">相册排序经过人工挑选；照片本人拒绝按照文件名出场。</p>
+      </div>
+    </section>
+
+    <section class="craft-section" id="craft">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 02 · HANDMADE WITH LOVE(ISH)</span>
+          <h2>手作事故现场</h2>
+          <p class="section-intro">礼物不一定要完美，毕竟手艺可以慢慢练，诚意已经提前交卷。</p>
+        </div>
+        <div class="side-by-side">
+          <article class="artifact">
+            <img src="assets/7f6fb5c0806ae3c1223e508283d80b8b.jpg" alt="女朋友戴着第一条亲手织的围巾" loading="lazy">
+            <span class="artifact-label">HANDMADE · NO. 01</span>
+            <div><h3>张飞穿针<br>诚意特供</h3><p>第一条亲手织的围巾</p></div>
+          </article>
+          <article class="artifact">
+            <img src="assets/2811878f2cd190b1356820b2ef3fca8b.jpg" alt="第一次一起制作的 DIY 陶瓷杯" loading="lazy">
+            <span class="artifact-label">DIY DATE · NO. 01</span>
+            <div><h3>陶瓷杯双人组</h3><p>第一次一起做的作品，个性都很鲜明。</p></div>
+          </article>
+        </div>
+        <div class="craft-detail">针脚有自己的想法，但“这是我亲手织的”这件事，没得狡辩。<small>本展品允许摸摸，不建议用针脚精度作为恋爱评分标准。</small></div>
+        <div class="relic-row">
+          <article class="relic"><img src="assets/09b7f88e9dc3e3559b3fd7fcf47aba37.jpg" alt="女朋友送的第一件礼物：Kuromi 球衣" loading="lazy"><b>她送的第一份礼物</b><span>Kuromi × 7 号球衣</span></article>
+          <article class="relic"><img src="assets/15e0628da35e562f7b3c966715c981d5.jpg" alt="第一次亲手做给女朋友的风琴本" loading="lazy"><b>我做的第一本风琴本</b><span>翻页比手艺更稳定</span></article>
+          <article class="relic"><img src="assets/2811878f2cd190b1356820b2ef3fca8b.jpg" alt="一起 DIY 的陶瓷杯" loading="lazy"><b>一起完成的陶瓷杯</b><span>每只都有自己的脾气</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dream-section" id="sea">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 03 · SEA YOU SOON</span>
+          <h2>海边护照：待你一起解锁</h2>
+          <p class="section-intro">已拥有一张海边 kiss 的起点照。剩下的海，等我们慢慢去看。点地点把它加入愿望清单。</p>
+        </div>
+        <div class="map-card">
+          <div class="map-topline"><span>OUR VERY UNOFFICIAL SEA MAP</span><strong id="trip-count">0 个愿望已盖章</strong></div>
+          <div class="map-visual" aria-label="象征未来旅行的海面路线图">
+            <i class="map-dot one"></i><i class="map-dot two"></i><i class="map-dot three"></i>
+            <span class="map-caption">第一站：从你喜欢的海开始。</span>
+          </div>
+          <div class="destination-grid">
+            <button class="destination" data-place="马尔代夫"><span class="dest-emoji">🐚</span><strong>马尔代夫</strong><small>环礁蓝海 · 沙屋日落</small><span class="stamp">未打卡</span></button>
+            <button class="destination" data-place="博拉博拉岛"><span class="dest-emoji">🌺</span><strong>博拉博拉岛</strong><small>泻湖与奥特马努山</small><span class="stamp">未打卡</span></button>
+            <button class="destination" data-place="塞舌尔"><span class="dest-emoji">🪨</span><strong>塞舌尔 · 德阿让</strong><small>花岗岩海岸和清澈海水</small><span class="stamp">未打卡</span></button>
+            <button class="destination" data-place="希腊纳瓦吉奥"><span class="dest-emoji">⛵</span><strong>希腊 · 纳瓦吉奥</strong><small>悬崖围住的一湾蓝</small><span class="stamp">未打卡</span></button>
+            <button class="destination" data-place="波西塔诺"><span class="dest-emoji">🍋</span><strong>意大利 · 波西塔诺</strong><small>彩色山城和地中海</small><span class="stamp">未打卡</span></button>
+            <button class="destination" data-place="莱利海滩"><span class="dest-emoji">🌴</span><strong>泰国 · 莱利海滩</strong><small>石灰岩峭壁和落日</small><span class="stamp">未打卡</span></button>
+          </div>
+          <p class="trip-summary" id="trip-summary" aria-live="polite">愿望清单目前空白，适合从第一站开始。</p>
+        </div>
+        <div class="future-home">
+          <div class="home-stop"><span>🏊</span><b>今天：借来的泳池</b><small>体验卡，记得还场地</small></div>
+          <div class="home-arrow" aria-hidden="true">→</div>
+          <div class="home-stop"><span>🏡</span><b>以后：自己的泳池</b><small>带泳池的大平层计划中</small></div>
+          <p class="home-caption">长期项目：努力生活、认真存钱；短期项目：先把这张愿望记下来。</p>
+        </div>
+        <p class="trip-joke">目前已打卡：<em>一张照片。</em><br>待打卡：全世界。</p>
+      </div>
+    </section>
+
+    <section class="interactive-section" id="gifts">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 04 · SMALL SURPRISES</span>
+          <h2>刮开看看，礼物不赖账</h2>
+          <p class="section-intro">每张卡都能刮开。奖品以“认真兑现”为准，不接受把抱抱券转卖给本人。</p>
+        </div>
+        <div class="gift-grid">
+          <div class="scratch-card">
+            <div class="reward"><span class="gift-icon">🎬</span><b>电影夜你选片</b><small>我负责买零食，不负责吐槽剧情</small></div>
+            <canvas role="button" tabindex="0" aria-label="刮开电影夜礼物卡"></canvas>
+          </div>
+          <div class="scratch-card">
+            <div class="reward"><span class="gift-icon">🫂</span><b>抱抱续杯券</b><small>有效期：你说了算</small></div>
+            <canvas role="button" tabindex="0" aria-label="刮开抱抱礼物卡"></canvas>
+          </div>
+          <div class="scratch-card">
+            <div class="reward"><span class="gift-icon">🧳</span><b>海边旅行基金</b><small>先从认真做攻略开始</small></div>
+            <canvas role="button" tabindex="0" aria-label="刮开旅行礼物卡"></canvas>
+          </div>
+        </div>
+        <p class="scratch-hint">用手指/鼠标涂开卡片 · 刮开超过一半即可查看礼物</p>
+        <div class="lottery">
+          <div><h3>生日限定 · 惊喜抽抽乐</h3><p>奖品随机，兑换方式统一：本人负责安排。</p></div>
+          <button id="draw-prize" aria-label="抽取一个惊喜礼物">✦</button>
+          <div class="prize-result" id="prize-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="childhood" id="childhood">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 05 · A LITTLE TIME MACHINE</span>
+          <h2>如果小时候就认识</h2>
+          <p class="section-intro">一张 AI 创意合成图，把两颗小脑袋先放进同一只面包圈。此处纯属脑洞，不是童年合照。</p>
+        </div>
+        <div class="childhood-layout">
+          <div class="childhood-photo">
+            <img src="assets/11dde62d70ed769695526fe4b71dd771.jpg" alt="AI 生成的童年创意图：两位小朋友像面包夹心一样探出头" loading="lazy">
+            <span class="ai-badge">AI 创意图 · 非真实合照</span>
+          </div>
+          <div class="childhood-copy">
+            <p>如果小时候就认识，<br>我大概会把生日蛋糕分你一半。</p>
+            <p>现在想想也不亏，<br>毕竟小时候的我，可能还不会切蛋糕。</p>
+            <small>以前错过的生日没法穿越回去补过。但从现在起，未来的生日、蛋糕和海边，都可以一起安排。</small>
+            <button class="button" id="wish-button">打开一张迟到的生日愿望卡</button>
+            <div class="wish-reveal" id="wish-reveal">愿望内容：每一年都给你过生日。蛋糕口味由你定；蜡烛如果太多，我负责找打火机。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes-section" id="birthday">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 06 · TEAR, KEEP, MAKE A CAKE</span>
+          <h2>撕下小纸条，拼一块生日蛋糕</h2>
+          <p class="section-intro">每张纸条是一句小小的认真。点开后把它收进蛋糕；全部收齐，生日彩蛋就会出现。</p>
+        </div>
+        <div class="notes-grid" id="notes">
+          <button class="note"><span class="tear">点我撕下 ↘</span><strong>今年的第一块蛋糕，先分你最大块。</strong></button>
+          <button class="note"><span class="tear">点我撕下 ↘</span><strong>电影你选，看到睡着也算约会。</strong></button>
+          <button class="note"><span class="tear">点我撕下 ↘</span><strong>下次去海边，带上防晒和我。</strong></button>
+          <button class="note"><span class="tear">点我撕下 ↘</span><strong>你负责许愿，我负责找打火机。</strong></button>
+          <button class="note"><span class="tear">点我撕下 ↘</span><strong>手工做得怎样，收藏期限都很长。</strong></button>
+          <button class="note"><span class="tear">点我撕下 ↘</span><strong>生日快乐。以后每一岁都一起庆祝。</strong></button>
+        </div>
+        <div class="cake-stage" id="cake-stage" aria-live="polite">
+          <div class="cake-placeholder">收集纸条：<span id="note-count">0 / 6</span><br>把这几句认真话拼起来。</div>
+          <div class="cake">
+            <div class="cake-graphic" aria-hidden="true">🎂</div>
+            <h3>生日快乐，老婆！</h3>
+            <p>愿望已送达。蛋糕份额可以现场协商，第一块暂定给你。</p>
+          </div>
+        </div>
+        <div class="sticker-area" aria-label="点击角色贴纸触发小彩蛋">
+          <button class="sticker" data-msg="奶龙：本龙负责看着蛋糕，防止男朋友偷吃。"><span>🐲</span><small>奶龙能量</small></button>
+          <button class="sticker" data-msg="噜噜：今日任务——把快乐贴满整页。"><span>🐰</span><small>噜噜贴纸</small></button>
+          <button class="sticker" data-msg="皮卡丘：给未来旅行充电中，电量 100%。"><span>⚡</span><small>皮卡丘电量</small></button>
+        </div>
+        <p class="sticker-message" id="sticker-message" aria-live="polite">角色贴纸是小彩蛋，照片才是主角。</p>
+      </div>
+    </section>
+
+    <section class="finale" id="finale">
+      <div class="wrap finale-inner">
+        <span class="eyebrow">END OF THIS LITTLE BOOK · NOT THE STORY</span>
+        <h2>生日快乐，<br>我最喜欢的人。</h2>
+        <p>今天这本小册子先翻到这里。没去过的海、没一起过的生日、没做完的手工——都可以留给以后慢慢解锁。</p>
+        <div class="signature">下次旅行，还是和你。 ✦</div>
+        <div style="margin-top:24px"><button class="button" id="confetti-button">再放一次小烟花</button></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">MADE WITH TOO MANY PHOTOS, A LITTLE HUMOR & A LOT OF HEART</footer>
+
+  <div class="modal" id="photo-modal" role="dialog" aria-modal="true" aria-label="照片预览">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="关闭照片">×</button>
+      <img id="modal-image" alt="">
+      <div class="modal-caption" id="modal-caption"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+    const progress = $("#progress");
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    const modal = $("#photo-modal");
+    const modalImage = $("#modal-image");
+    const closeModal = () => {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    };
+    $$(".photo-card").forEach(card => card.addEventListener("click", () => {
+      const image = $("img", card);
+      modalImage.src = image.src;
+      modalImage.alt = image.alt;
+      $("#modal-caption").textContent = card.dataset.caption || "";
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      $("#modal-close").focus();
+    }));
+    $("#modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+
+    const destinations = $$(".destination");
+    destinations.forEach(button => button.addEventListener("click", () => {
+      button.classList.toggle("selected");
+      const selected = destinations.filter(item => item.classList.contains("selected"));
+      selected.forEach(item => $(".stamp", item).textContent = "已列入");
+      destinations.filter(item => !item.classList.contains("selected")).forEach(item => $(".stamp", item).textContent = "未打卡");
+      $("#trip-count").textContent = `${selected.length} 个愿望已盖章`;
+      $("#trip-summary").textContent = selected.length
+        ? `下一站候选：${selected.map(item => item.dataset.place).join("、")}。具体去哪，老婆说了算。`
+        : "愿望清单目前空白，适合从第一站开始。";
+    }));
+
+    $$(".scratch-card canvas").forEach(canvas => {
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const card = canvas.closest(".scratch-card");
+      let drawing = false;
+      let opened = false;
+      const reveal = () => {
+        if (opened) return;
+        opened = true;
+        canvas.style.transition = "opacity .45s";
+        canvas.style.opacity = "0";
+        setTimeout(() => { canvas.style.display = "none"; }, 470);
+        showToast("礼物已解锁，记得兑现哦。");
+      };
+      const paintCover = () => {
+        const rect = card.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const gradient = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+        gradient.addColorStop(0, "#d5b875");
+        gradient.addColorStop(.5, "#a88951");
+        gradient.addColorStop(1, "#e0c782");
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, rect.width, rect.height);
+        ctx.fillStyle = "rgba(36, 39, 39, .75)";
+        ctx.font = "11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("SCRATCH FOR A SURPRISE", rect.width / 2, rect.height / 2 - 4);
+        ctx.font = "9px sans-serif";
+        ctx.fillText("用手指刮开", rect.width / 2, rect.height / 2 + 15);
+        ctx.globalCompositeOperation = "destination-out";
+      };
+      const point = event => {
+        const rect = canvas.getBoundingClientRect();
+        return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      };
+      const scratch = event => {
+        if (!drawing || opened) return;
+        const { x, y } = point(event);
+        ctx.beginPath();
+        ctx.arc(x, y, 17, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      const checkReveal = () => {
+        if (opened) return;
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let clear = 0;
+        for (let index = 3; index < pixels.length; index += 16) if (pixels[index] < 40) clear++;
+        if (clear / (pixels.length / 16) > .36) reveal();
+      };
+      canvas.addEventListener("pointerdown", event => {
+        drawing = true;
+        canvas.setPointerCapture(event.pointerId);
+        scratch(event);
+      });
+      canvas.addEventListener("pointermove", scratch);
+      canvas.addEventListener("pointerup", () => { drawing = false; checkReveal(); });
+      canvas.addEventListener("pointercancel", () => { drawing = false; checkReveal(); });
+      canvas.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          reveal();
+        }
+      });
+      paintCover();
+      window.addEventListener("resize", () => { if (!opened) paintCover(); });
+    });
+
+    const prizes = [
+      "恭喜抽中：下一次约会路线由你定，我负责导航和不抱怨。",
+      "恭喜抽中：一次海边旅行计划会，零预算先做梦，认真版再排期。",
+      "恭喜抽中：电影夜 + 你指定的零食组合，男朋友不得临时改片。",
+      "恭喜抽中：抱抱续杯券。可叠加，不找零。",
+      "恭喜抽中：一张“老婆今天最大”免解释卡，限今日使用。"
+    ];
+    $("#draw-prize").addEventListener("click", () => {
+      $("#prize-result").textContent = prizes[Math.floor(Math.random() * prizes.length)];
+      $("#draw-prize").animate([{ transform: "rotate(0)" }, { transform: "rotate(360deg)" }], { duration: 600, easing: "ease-out" });
+    });
+
+    $("#wish-button").addEventListener("click", () => {
+      $("#wish-reveal").classList.toggle("show");
+      $("#wish-button").textContent = $("#wish-reveal").classList.contains("show") ? "愿望已收好 ✓" : "打开一张迟到的生日愿望卡";
+    });
+
+    const notes = $$(".note");
+    notes.forEach(note => note.addEventListener("click", () => {
+      note.classList.toggle("done");
+      $(".tear", note).textContent = note.classList.contains("done") ? "已收好 ✓" : "点我撕下 ↘";
+      const count = notes.filter(item => item.classList.contains("done")).length;
+      $("#note-count").textContent = `${count} / ${notes.length}`;
+      const stage = $("#cake-stage");
+      if (count === notes.length) {
+        stage.classList.add("complete");
+        releaseConfetti(42);
+      } else {
+        stage.classList.remove("complete");
+      }
+    }));
+
+    $$(".sticker").forEach(button => button.addEventListener("click", event => {
+      $("#sticker-message").textContent = button.dataset.msg;
+      const heart = document.createElement("span");
+      heart.className = "kiss-heart";
+      heart.textContent = button.textContent.includes("皮卡丘") ? "⚡" : "♥";
+      heart.style.left = `${event.clientX}px`;
+      heart.style.top = `${event.clientY}px`;
+      document.body.append(heart);
+      setTimeout(() => heart.remove(), 1400);
+    }));
+
+    function releaseConfetti(count = 55) {
+      const colors = ["#f5d58b", "#ff8e83", "#91d3d0", "#f7f1e7", "#c5a5d6"];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("i");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = `${Math.random() * .8}s`;
+        piece.style.animationDuration = `${1.8 + Math.random() * 1.7}s`;
+        document.body.append(piece);
+        setTimeout(() => piece.remove(), 4000);
+      }
+    }
+    $("#confetti-button").addEventListener("click", () => releaseConfetti(75));
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.body.classList.add("reduced-motion");
+  </script>
+</body>
+</html>
