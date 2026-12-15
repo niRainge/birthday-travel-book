@@ -293,10 +293,105 @@
     .lottery button:hover { transform: rotate(35deg); }
     .prize-result { grid-column: 1 / -1; color: var(--pink); font-size: 12px; min-height: 18px; }
     .lottery button:disabled { opacity: .45; cursor: not-allowed; }
+    .slot-machine {
+      position: relative; margin-top: 25px; padding: 16px;
+      border: 1px solid #f5d58b55; background: linear-gradient(145deg, #263743, #111d27);
+      overflow: hidden;
+    }
+    .slot-machine::before {
+      content: "LOVE JACKPOT"; position: absolute; right: 11px; top: 9px;
+      color: #f5d58b66; font-size: 8px; letter-spacing: .18em;
+    }
+    .slot-layout { display: grid; grid-template-columns: 1fr 74px; align-items: center; gap: 12px; }
+    .slot-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .slot-reel {
+      height: 92px; display: grid; place-items: center; overflow: hidden;
+      border: 1px solid #f5d58b55; border-radius: 8px; background: #f7efdc; color: #26303a;
+      font: 500 18px/1.25 var(--serif); text-align: center; padding: 7px;
+    }
+    .slot-reel.spinning { animation: reel-blur .12s linear infinite; }
+    @keyframes reel-blur {
+      0% { transform: translateY(-5px); filter: blur(1px); }
+      50% { transform: translateY(5px); filter: blur(2px); }
+      100% { transform: translateY(-5px); filter: blur(1px); }
+    }
+    .slot-lever {
+      width: 58px; height: 58px; border: 1px solid var(--sun); border-radius: 50%;
+      background: #f5d58b18; color: var(--sun); font-size: 24px; cursor: pointer;
+      box-shadow: 0 0 0 5px #f5d58b0d; transition: transform .25s;
+    }
+    .slot-lever:hover { transform: rotate(12deg); }
+    .slot-lever:active { transform: translateY(3px) rotate(28deg); }
+    .slot-lever:disabled { opacity: .45; cursor: not-allowed; }
+    .slot-result { min-height: 20px; margin-top: 10px; color: var(--pink); font-size: 12px; text-align: center; }
+    .rain-secret {
+      position: absolute; width: 22px; height: 16px; right: 4px; bottom: 4px;
+      border: 0; padding: 0; background: transparent; color: #f7f1e711;
+      font-size: 7px; cursor: pointer; z-index: 2;
+    }
+    .rain-secret:hover, .rain-secret:focus-visible { color: #f5d58b55; }
+    .rain-modal {
+      position: fixed; z-index: 50; inset: 0; display: none; place-items: center;
+      padding: 22px; background: #08111bd9; backdrop-filter: blur(10px);
+    }
+    .rain-modal.open { display: grid; }
+    .rain-quiz {
+      width: min(100%, 420px); padding: 22px; border: 1px solid #f5d58b55;
+      background: #172634; text-align: center; box-shadow: 0 22px 70px #0008;
+    }
+    .rain-quiz h3 { margin: 8px 0 6px; font: 500 24px var(--serif); }
+    .rain-quiz p { color: var(--muted); font-size: 12px; }
+    .rain-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .rain-options button {
+      min-height: 54px; border: 1px solid #ffffff2d; border-radius: 8px;
+      background: #101a26; color: var(--ink); cursor: pointer;
+    }
+    .rain-options button:hover { border-color: var(--sun); }
+    .rain-close {
+      width: 34px; height: 34px; margin: 15px auto 0; border: 1px solid #ffffff55;
+      border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer;
+    }
+    .lulu-panel {
+      position: relative; min-height: 220px; margin-top: 28px; padding: 18px;
+      border: 1px solid #ffffff18; background: radial-gradient(circle at 22% 75%, #91d3d022, transparent 28%), #172633;
+      overflow: hidden;
+    }
+    .lulu-panel h3 { margin: 0 0 3px; font: 500 20px var(--serif); }
+    .lulu-panel > p { margin: 0 0 12px; color: var(--muted); font-size: 11px; }
+    .lulu-button {
+      position: absolute; left: 18px; bottom: 16px; z-index: 2;
+      width: 72px; height: 72px; border: 1px solid #bdddda; border-radius: 50%;
+      background: #31515b; color: #fff8df; font-size: 27px; cursor: pointer;
+      box-shadow: 0 8px 24px #0a151b55;
+    }
+    .lulu-button:active { transform: scale(.94); }
+    .bubble-field { position: absolute; left: 105px; right: 10px; top: 58px; bottom: 10px; }
+    .talk-bubble {
+      position: absolute; width: 82px; min-height: 58px; border: 1px solid #d7ece8;
+      border-radius: 50% 50% 48% 48%; background: #eaf6f1; color: #26353c;
+      display: grid; place-items: center; padding: 7px; font-size: 8px; line-height: 1.35;
+      text-align: center; cursor: pointer; opacity: 0;
+      animation: bubble-rise 2.8s cubic-bezier(.2,.7,.2,1) both, bubble-wobble 1.2s ease-in-out infinite;
+    }
+    .talk-bubble.collected { animation: bubble-pop .35s ease forwards; pointer-events: none; }
+    @keyframes bubble-rise {
+      0% { opacity: 0; transform: translateY(62px) scale(.2); }
+      18% { opacity: 1; }
+      100% { opacity: 1; transform: translateY(-32px) scale(1); }
+    }
+    @keyframes bubble-wobble { 50% { margin-left: 5px; } }
+    @keyframes bubble-pop { to { opacity: 0; transform: scale(1.7); filter: blur(3px); } }
+    .bubble-cake {
+      position: absolute; right: 10px; bottom: 8px; opacity: 0; transform: scale(.6);
+      font-size: 38px; transition: .55s cubic-bezier(.2,.8,.2,1);
+    }
+    .bubble-cake.complete { opacity: 1; transform: scale(1); }
     .wish-gift {
       display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center;
       margin-top: 24px; padding: 18px; border: 1px solid #ffffff20; background: #101a2675;
     }
+    .wish-gift.locked { display: none; }
+    .wish-gift.open { display: grid; }
     .gift-box-trigger {
       position: relative; width: 100px; height: 88px; margin: auto; border: 0; background: transparent;
       cursor: pointer; transition: transform .25s;
@@ -328,11 +423,12 @@
     .wish-gift.open .wish-form { display: block; animation: appear .35s ease both; }
     .wish-form label { display: block; margin-bottom: 7px; color: var(--sun); font-size: 11px; }
     .wish-form-row { display: flex; gap: 8px; }
-    .wish-form input {
+    .wish-form input, .wish-form textarea {
       min-width: 0; flex: 1; border: 1px solid #ffffff3b; border-radius: 8px; padding: 11px 12px;
       color: var(--ink); background: #0c1721; font: inherit; font-size: 12px;
+      resize: vertical;
     }
-    .wish-form input:focus { outline: 2px solid #f5d58b88; outline-offset: 1px; }
+    .wish-form input:focus, .wish-form textarea:focus { outline: 2px solid #f5d58b88; outline-offset: 1px; }
     .wish-ticket {
       display: none; grid-column: 1 / -1; padding: 16px; border: 1px dashed #f5d58b88;
       background: #f5d58b12; color: #f4e7c5;
@@ -742,25 +838,32 @@
         </div>
         <div class="gift-grid">
           <div class="scratch-card">
-            <div class="reward"><span class="gift-icon">🎬</span><b>电影夜你选片</b><small>我负责买零食，不负责吐槽剧情</small></div>
-            <canvas role="button" tabindex="0" aria-label="刮开电影夜礼物卡"></canvas>
+            <div class="reward"><span class="gift-icon">💰</span><b>一个亿</b><small>先存进未来的快乐账户</small></div>
+            <canvas role="button" tabindex="0" aria-label="刮开一个亿礼物卡"></canvas>
           </div>
           <div class="scratch-card">
-            <div class="reward"><span class="gift-icon">🫂</span><b>抱抱续杯券</b><small>有效期：你说了算</small></div>
-            <canvas role="button" tabindex="0" aria-label="刮开抱抱礼物卡"></canvas>
+            <div class="reward"><span class="gift-icon">🏙️</span><b>带泳池的大平层</b><small>未来一起住的终极愿望</small></div>
+            <canvas role="button" tabindex="0" aria-label="刮开大平层礼物卡"></canvas>
           </div>
           <div class="scratch-card">
-            <div class="reward"><span class="gift-icon">🧳</span><b>海边旅行基金</b><small>先从认真做攻略开始</small></div>
-            <canvas role="button" tabindex="0" aria-label="刮开旅行礼物卡"></canvas>
+            <div class="reward"><span class="gift-icon">⭐</span><b>1米8腹肌大明星</b><small>身高体格升级版，演唱会自备入场券</small></div>
+            <canvas role="button" tabindex="0" aria-label="刮开大明星礼物卡"></canvas>
           </div>
         </div>
         <p class="scratch-hint">用手指/鼠标涂开卡片 · 刮开超过一半即可查看礼物</p>
-        <div class="lottery">
-          <div><h3>生日限定 · 惊喜抽抽乐</h3><p id="lottery-hint">奖品由你填写确认后，这台小机器再开始营业。</p></div>
-          <button id="draw-prize" aria-label="抽取一个惊喜礼物">✦</button>
-          <div class="prize-result" id="prize-result" aria-live="polite"></div>
+        <div class="slot-machine">
+          <div class="slot-layout">
+            <div class="slot-reels" aria-label="生日限定爱情老虎机">
+              <div class="slot-reel" id="slot-reel-1">老婆<br>金榜</div>
+              <div class="slot-reel" id="slot-reel-2">每日<br>开心</div>
+              <div class="slot-reel" id="slot-reel-3">永远<br>爱你</div>
+            </div>
+            <button class="slot-lever" id="draw-prize" aria-label="拉动爱情老虎机">拉</button>
+          </div>
+          <div class="slot-result" id="prize-result" aria-live="polite">寿星专属券 · 拉一下就有</div>
+          <button class="rain-secret" id="rain-secret" aria-label="隐藏彩蛋按钮 rain">rain</button>
         </div>
-        <div class="wish-gift" id="wish-gift">
+        <div class="wish-gift locked" id="wish-gift">
           <button class="gift-box-trigger" id="wish-gift-trigger" aria-expanded="false" aria-controls="wish-form" aria-label="打开礼物盒，填写一张空白愿望支票">
             <span class="gift-box-lid" aria-hidden="true"></span><span class="gift-box-base" aria-hidden="true"></span>
           </button>
@@ -769,9 +872,9 @@
             <p>叮咚——打开盒子，写下一个愿望。内容由寿星自己决定。</p>
           </div>
           <form class="wish-form" id="wish-form">
-            <label for="wish-input">愿望写在这里（最多 200 字）</label>
+            <label for="wish-input">写下三个愿望（每行一个，最多 200 字）</label>
             <div class="wish-form-row">
-              <input id="wish-input" name="wish" maxlength="200" required placeholder="例如：想一起去的地方……">
+              <textarea id="wish-input" name="wish" maxlength="200" rows="3" required placeholder="愿望一&#10;愿望二&#10;愿望三"></textarea>
               <button class="button" type="submit">生成愿望券</button>
             </div>
             <small class="wish-privacy">愿望只显示在当前页面，不会发送或保存到服务器。</small>
@@ -813,6 +916,13 @@
           <span class="eyebrow">CHAPTER 06 · TEAR, KEEP, MAKE A CAKE</span>
           <h2>撕下小纸条，拼一块生日蛋糕</h2>
           <p class="section-intro">每张纸条是一句小小的认真。点开后把它收进蛋糕；全部收齐，生日彩蛋就会出现。</p>
+        </div>
+        <div class="lulu-panel" id="lulu-panel">
+          <h3>噜噜的气泡祝福机</h3>
+          <p>点一下噜噜，气泡把俏皮话吐出来；点开每个气泡，就会多出一块蛋糕。</p>
+          <button class="lulu-button" id="lulu-button" aria-label="让噜噜吐泡泡">🐰</button>
+          <div class="bubble-field" id="bubble-field"></div>
+          <div class="bubble-cake" id="bubble-cake" aria-live="polite">🎂</div>
         </div>
         <div class="notes-grid" id="notes">
           <button class="note"><span class="tear">点我撕下 ↘</span><strong>小纸条内容待你填写 1</strong></button>
@@ -897,6 +1007,19 @@
     </div>
   </div>
   <button class="music-toggle" id="music-toggle" aria-label="开启背景音乐">♫ 开启背景音乐</button>
+  <div class="rain-modal" id="rain-modal" role="dialog" aria-modal="true" aria-label="隐藏彩蛋选择题">
+    <div class="rain-quiz">
+      <span class="eyebrow">HIDDEN EASTER EGG · 选择题</span>
+      <h3>今天的神秘关键词是谁？</h3>
+      <p>选对才能解锁愿望清单支票；选错，生日惊喜会取消。</p>
+      <div class="rain-options">
+        <button data-answer="sun">Sun</button>
+        <button data-answer="rain">Rain</button>
+        <button data-answer="moon">Moon</button>
+      </div>
+      <button class="rain-close" id="rain-close" aria-label="关闭选择题">×</button>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status"></div>
 
   <script>
@@ -904,11 +1027,15 @@
     const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
     const birthdayContent = {
       scratchRewards: [
-        { icon: "🎁", title: "", detail: "" },
-        { icon: "🎁", title: "", detail: "" },
-        { icon: "🎁", title: "", detail: "" }
+        { icon: "💰", title: "一个亿", detail: "先存进未来的快乐账户" },
+        { icon: "🏙️", title: "带泳池的大平层", detail: "未来一起住的终极愿望" },
+        { icon: "⭐", title: "1米8腹肌大明星", detail: "身高体格升级版，演唱会自备入场券" }
       ],
-      lotteryPrizes: [],
+      lotteryPrizes: [
+        "老婆高考金榜题名",
+        "每天开开心心",
+        "永远有一个爱你的老公"
+      ],
       noteMessages: [
         "小纸条内容待你填写 1",
         "小纸条内容待你填写 2",
@@ -931,12 +1058,6 @@
     });
     $("#wish-reveal").textContent = birthdayContent.birthdayWish;
     $("#draw-prize").disabled = birthdayContent.lotteryPrizes.length === 0;
-    $("#lottery-hint").textContent = birthdayContent.lotteryPrizes.length
-      ? "奖品都由你确认；转一下，看看抽到哪一个。"
-      : "奖品由你填写确认后，这台小机器再开始营业。";
-    $("#prize-result").textContent = birthdayContent.lotteryPrizes.length
-      ? ""
-      : "奖项待填写 · 在 birthdayContent.lotteryPrizes 里填入你决定的奖品";
 
     const progress = $("#progress");
     const updateProgress = () => {
@@ -1095,10 +1216,48 @@
       window.addEventListener("resize", () => { if (!opened) paintCover(); });
     });
 
+    const slotReels = [$("#slot-reel-1"), $("#slot-reel-2"), $("#slot-reel-3")];
+    let slotSpinning = false;
     $("#draw-prize").addEventListener("click", () => {
-      if (!birthdayContent.lotteryPrizes.length) return;
-      $("#prize-result").textContent = birthdayContent.lotteryPrizes[Math.floor(Math.random() * birthdayContent.lotteryPrizes.length)];
-      $("#draw-prize").animate([{ transform: "rotate(0)" }, { transform: "rotate(360deg)" }], { duration: 600, easing: "ease-out" });
+      if (slotSpinning || !birthdayContent.lotteryPrizes.length) return;
+      slotSpinning = true;
+      $("#draw-prize").disabled = true;
+      slotReels.forEach(reel => reel.classList.add("spinning"));
+      $("#prize-result").textContent = "转盘努力工作中…";
+
+      const prize = birthdayContent.lotteryPrizes[Math.floor(Math.random() * birthdayContent.lotteryPrizes.length)];
+      const reelTexts = [
+        ["🍀", "老婆", "金榜"],
+        ["☀️", "开心", "快乐"],
+        ["♥", "爱你", "老公"]
+      ];
+      const finalIndex = birthdayContent.lotteryPrizes.indexOf(prize);
+      const selectedTexts = [
+        prize === "老婆高考金榜题名" ? "老婆<br>金榜题名" : reelTexts[0].join("<br>"),
+        prize === "每天开开心心" ? "每天<br>开开心心" : reelTexts[1].join("<br>"),
+        prize === "永远有一个爱你的老公" ? "永远<br>爱你的老公" : reelTexts[2].join("<br>")
+      ];
+
+      let ticks = 0;
+      const spinTimer = setInterval(() => {
+        ticks++;
+        slotReels.forEach((reel, index) => {
+          const options = reelTexts[index];
+          reel.innerHTML = ticks % 2 ? `${options[0]}<br>${options[1]}` : `${options[1]}<br>${options[2]}`;
+        });
+      }, 110);
+
+      setTimeout(() => {
+        clearInterval(spinTimer);
+        slotReels.forEach((reel, index) => {
+          reel.classList.remove("spinning");
+          reel.innerHTML = selectedTexts[finalIndex === index ? index : 0];
+        });
+        $("#prize-result").textContent = `寿星抽中了：${prize}`;
+        slotSpinning = false;
+        $("#draw-prize").disabled = false;
+        releaseConfetti(24);
+      }, 1500);
     });
 
     $("#wish-button").addEventListener("click", () => {
@@ -1119,9 +1278,94 @@
         $("#wish-input").focus();
         return;
       }
-      $("#wish-ticket-text").textContent = wish;
+      const wishes = wish.split(/\n+/).map(item => item.trim()).filter(Boolean).slice(0, 3);
+      if (!wishes.length) {
+        $("#wish-input").focus();
+        return;
+      }
+      $("#wish-ticket-text").textContent = wishes.map((item, index) => `${index + 1}. ${item}`).join("\n");
+      $("#wish-ticket-text").style.whiteSpace = "pre-line";
       $("#wish-ticket").classList.add("show");
       showToast("愿望券已在这页生成，没有发送到其他地方。");
+    });
+
+    const rainModal = $("#rain-modal");
+    $("#rain-secret").addEventListener("click", () => {
+      rainModal.querySelector("h3").textContent = "今天的神秘关键词是谁？";
+      rainModal.querySelector("p").textContent = "选对才能解锁愿望清单支票；选错，生日惊喜会取消。";
+      rainModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+    $("#rain-close").addEventListener("click", () => {
+      rainModal.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+    rainModal.addEventListener("click", event => {
+      if (event.target === rainModal) {
+        rainModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    });
+    $$(".rain-options button").forEach(button => button.addEventListener("click", () => {
+      if (button.dataset.answer === "rain") {
+        rainModal.classList.remove("open");
+        document.body.style.overflow = "";
+        wishGift.classList.remove("locked");
+        wishGift.classList.add("open");
+        $("#wish-gift-trigger").setAttribute("aria-expanded", "true");
+        $("#wish-gift").scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast("彩蛋解锁：可以填三张愿望了。");
+        releaseConfetti(35);
+      } else {
+        rainModal.querySelector("h3").textContent = "生日惊喜取消";
+        rainModal.querySelector("p").textContent = "礼物作废。再找找那个小小的隐藏答案。";
+        showToast("答案不对，礼物作废。");
+      }
+    }));
+
+    const luluLines = [
+      "生日快乐，别急着老",
+      "蛋糕最大块归你",
+      "金榜题名稳稳的",
+      "今天允许偷懒一下",
+      "愿望有老公一起实现",
+      "每天都要开开心心"
+    ];
+    let luluSpawned = false;
+    let bubblesCollected = 0;
+    $("#lulu-button").addEventListener("click", () => {
+      if (luluSpawned) {
+        showToast("泡泡正在飘，点开它们收集祝福。");
+        return;
+      }
+      luluSpawned = true;
+      bubblesCollected = 0;
+      const field = $("#bubble-field");
+      field.innerHTML = "";
+      $("#bubble-cake").classList.remove("complete");
+      luluLines.forEach((line, index) => {
+        const bubble = document.createElement("button");
+        bubble.className = "talk-bubble";
+        bubble.textContent = line;
+        bubble.style.left = `${8 + (index % 3) * 31}%`;
+        bubble.style.top = `${8 + Math.floor(index / 3) * 48}%`;
+        bubble.style.animationDelay = `${index * 0.13}s, ${index * 0.19}s`;
+        bubble.setAttribute("aria-label", `收集祝福泡泡：${line}`);
+        bubble.addEventListener("click", () => {
+          if (bubble.classList.contains("collected")) return;
+          bubble.classList.add("collected");
+          bubblesCollected++;
+          showToast(`噜噜吐出一句：${line}`);
+          if (bubblesCollected === luluLines.length) {
+            window.setTimeout(() => {
+              $("#bubble-cake").classList.add("complete");
+              releaseConfetti(35);
+              showToast("所有泡泡都变成了生日蛋糕！");
+            }, 420);
+          }
+        });
+        field.append(bubble);
+      });
     });
 
     const notes = $$(".note");
