@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101a26">
-  <meta name="description" content="一份只属于你们的生日旅行手册：有回忆、有小礼物，还有很多还没一起去过的海。">
+  <meta name="description" content="一段可以互动的生日小电影：翻看回忆、搭乘环球航线、抽生日祝福，再解锁一张空白愿望支票。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23101a26'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='42' fill='%23ff8e83'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
   <title>今天，主角是你｜生日旅行手册</title>
   <style>
@@ -105,19 +105,48 @@
     }
     .hero-stamp b { font-size: 21px; font-weight: 400; }
     .camera-easter-egg {
-      position: absolute; z-index: 3; top: 38%; right: max(24px, calc((100vw - 940px) / 2));
-      width: 66px; height: 58px; border: 0; background: transparent; padding: 5px;
+      position: absolute; z-index: 3; top: 30%; right: max(30px, calc((100vw - 940px) / 2));
+      width: 132px; height: 116px; border: 0; background: transparent; padding: 3px;
       cursor: pointer;
-      filter: drop-shadow(0 5px 12px #0008);
+      filter: drop-shadow(0 10px 20px #0009);
     }
-    .camera-easter-egg svg { width: 100%; height: 100%; overflow: visible; animation: camera-bob 3s ease-in-out infinite; }
+    .camera-easter-egg svg { width: 100%; height: 100%; overflow: visible; animation: camera-bob 2.8s ease-in-out infinite; }
+    .camera-easter-egg:hover svg { animation-duration: .7s; }
     .camera-easter-egg:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; border-radius: 12px; }
     .camera-hint {
       position: absolute; right: 0; top: calc(100% + 1px); padding: 3px 7px;
       color: #fff3d4; background: #101a26a8; border: 1px solid #fff3d433;
       border-radius: 99px; font-size: 8px; white-space: nowrap; letter-spacing: .04em;
     }
-    @keyframes camera-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+    @keyframes camera-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-9px) rotate(4deg); } }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .memory-reel {
+      max-width: 820px; margin-inline: auto; padding: 13px;
+      border: 1px solid #fff3d545; background: linear-gradient(135deg, #f1e4c91c, #ffffff08);
+      box-shadow: 0 24px 70px #0004; transform: rotate(-.5deg);
+    }
+    .memory-frame { position: relative; height: clamp(320px, 67vw, 600px); overflow: hidden; background: #192936; }
+    .memory-frame img { width: 100%; height: 100%; object-fit: cover; transition: opacity .45s, transform .7s; }
+    .memory-frame.changing img { opacity: .15; transform: scale(1.035); }
+    .memory-caption {
+      position: absolute; inset: auto 0 0; padding: 65px 22px 19px;
+      background: linear-gradient(transparent, #08131be8); transition: opacity .3s, transform .3s;
+    }
+    .memory-caption h3 { margin: 4px 0; font: 500 clamp(20px, 5vw, 30px) var(--serif); }
+    .memory-caption p { margin: 0; color: #e6e5df; font-size: 12px; }
+    .memory-frame.changing .memory-caption { opacity: 0; transform: translateY(8px); }
+    .memory-counter { color: var(--sun); font-size: 10px; letter-spacing: .14em; }
+    .memory-controls { display: flex; align-items: center; gap: 10px; padding: 12px 3px 1px; }
+    .memory-controls button {
+      border: 1px solid #ffffff3b; border-radius: 99px; padding: 8px 13px;
+      color: var(--ink); background: #101a26; font-size: 11px; cursor: pointer;
+    }
+    .memory-controls button:hover { border-color: var(--sun); }
+    .memory-dots { display: flex; justify-content: center; gap: 7px; margin-left: auto; }
+    .memory-dots button { width: 7px; height: 7px; min-width: 7px; padding: 0; border: 0; border-radius: 50%; background: #ffffff55; }
+    .memory-dots button.active { background: var(--sun); transform: scale(1.35); }
     .camera-flash {
       position: fixed; z-index: 45; inset: 0; background: #fff8df; pointer-events: none;
       opacity: 0; transition: opacity .16s ease;
@@ -224,13 +253,35 @@
     .map-card { border: 1px solid #ffffff18; background: #172633; padding: 18px; }
     .map-topline { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); margin-bottom: 17px; }
     .map-topline strong { color: var(--sea); font-weight: 500; }
-    .map-visual { position: relative; height: 150px; overflow: hidden; background: radial-gradient(ellipse at 40% 45%, #427b82, #1e4352 50%, #132b3a); border-radius: 2px; margin-bottom: 13px; }
-    .map-visual::before, .map-visual::after { content: ""; position: absolute; width: 140%; height: 90px; left: -20%; border: 1px solid #b2e3d455; border-radius: 50%; transform: rotate(-8deg); }
-    .map-visual::before { top: 22px; }
-    .map-visual::after { top: 47px; transform: rotate(8deg); }
-    .map-dot { position: absolute; z-index: 1; width: 8px; height: 8px; background: var(--sun); border-radius: 50%; box-shadow: 0 0 12px var(--sun); }
-    .map-dot.one { top: 40%; left: 24%; } .map-dot.two { top: 54%; left: 49%; } .map-dot.three { top: 30%; left: 73%; }
-    .map-caption { position: absolute; z-index: 2; bottom: 11px; left: 13px; color: #f3efe3; font-family: var(--serif); font-size: 16px; }
+    .map-visual {
+      position: relative; height: clamp(180px, 42vw, 290px); overflow: hidden; margin-bottom: 20px;
+      border: 1px solid #d5e7db24; border-radius: 6px;
+      background:
+        radial-gradient(ellipse at 17% 48%, #497b6275 0 9%, transparent 10%),
+        radial-gradient(ellipse at 28% 42%, #75977b66 0 12%, transparent 13%),
+        radial-gradient(ellipse at 49% 53%, #406b5b88 0 17%, transparent 18%),
+        radial-gradient(ellipse at 78% 39%, #8c997266 0 11%, transparent 12%),
+        radial-gradient(ellipse at 65% 72%, #355f6588 0 14%, transparent 15%),
+        radial-gradient(ellipse at 45% 45%, #243d50, #11212f 70%);
+    }
+    .map-visual::before {
+      content: ""; position: absolute; inset: 14% 9%; border: 1px dashed #f5d58b7a;
+      border-radius: 50%; transform: rotate(-15deg);
+    }
+    .map-visual::after { content: "OUR NEXT CHAPTER"; position: absolute; left: 14px; top: 12px; color: #ffffffa3; font-size: 8px; letter-spacing: .2em; }
+    .map-dot { position: absolute; z-index: 1; width: 9px; height: 9px; border: 2px solid #fff2c9; background: var(--coral); border-radius: 50%; box-shadow: 0 0 15px #f5d58b; }
+    .map-dot.one { top: 56%; left: 19%; } .map-dot.two { top: 37%; left: 47%; } .map-dot.three { top: 57%; left: 77%; }
+    .map-caption { position: absolute; z-index: 2; bottom: 12px; left: 14px; color: #f3efe3; font-family: var(--serif); font-size: 16px; }
+    .map-plane {
+      position: absolute; z-index: 3; left: 8%; top: 53%; font-size: 24px;
+      filter: drop-shadow(0 3px 6px #0008); animation: plane-route 12s ease-in-out infinite;
+    }
+    @keyframes plane-route {
+      0%, 100% { left: 8%; top: 53%; transform: rotate(10deg); }
+      30% { left: 38%; top: 25%; transform: rotate(-10deg); }
+      62% { left: 72%; top: 48%; transform: rotate(15deg); }
+      84% { left: 50%; top: 70%; transform: rotate(185deg); }
+    }
     .beach-origin {
       display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
       min-height: 210px; overflow: hidden; margin: 0 0 16px; border: 1px solid #ffffff1a;
@@ -241,21 +292,37 @@
     .beach-origin-copy .eyebrow { font-size: 9px; }
     .beach-origin-copy h3 { margin: 9px 0 6px; font: 500 21px/1.3 var(--serif); }
     .beach-origin-copy p { margin: 0; color: var(--muted); font-size: 11px; }
-    .destination-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .destination-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .destination {
-      position: relative; min-height: 128px; display: flex; flex-direction: column; justify-content: space-between;
-      overflow: hidden; padding: 12px; border: 1px solid #ffffff16; background: linear-gradient(135deg, #386875, #203b4a 70%);
+      position: relative; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end;
+      overflow: hidden; padding: 16px; border: 1px solid #ffffff24; background: linear-gradient(145deg, #749b9b, #233b50 70%);
       text-align: left; cursor: pointer; transition: transform .2s, border-color .2s;
     }
-    .destination:nth-child(2n) { background: linear-gradient(135deg, #7d6865, #3b4149 72%); }
-    .destination:nth-child(3n) { background: linear-gradient(135deg, #486978, #203a48 72%); }
-    .destination:hover { transform: translateY(-2px); }
-    .destination.selected { border-color: var(--sun); }
-    .destination .dest-emoji { font-size: 19px; }
-    .destination strong { font-family: var(--serif); font-weight: 500; font-size: 15px; line-height: 1.2; }
-    .destination small { color: #e0e3de; font-size: 9px; }
-    .destination .stamp { position: absolute; right: 8px; top: 8px; padding: 3px 6px; border: 1px solid #fff8; border-radius: 99px; font-size: 8px; background: #12222c77; }
+    .destination img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+    .destination:nth-child(1) { background: linear-gradient(155deg, #70d7d2, #176b81 53%, #143449); }
+    .destination:nth-child(2) { background: linear-gradient(155deg, #b6e3e7, #5c9ca2 45%, #254e63); }
+    .destination:nth-child(3) { background: linear-gradient(155deg, #d6e6db, #8cae9c 45%, #3b5f58); }
+    .destination:nth-child(4) { background: linear-gradient(155deg, #eea47c, #7d6678 48%, #293849); }
+    .destination:nth-child(5) { background: linear-gradient(155deg, #8ddbdc, #27858b 48%, #143b55); }
+    .destination:nth-child(6) { background: linear-gradient(155deg, #203b79, #734f92 47%, #10182d); }
+    .destination::after { content: ""; position: absolute; inset: 15% 0 0; background: linear-gradient(transparent, #07111be8); }
+    .destination > *:not(img) { position: relative; z-index: 1; }
+    .destination:hover { transform: translateY(-3px); border-color: var(--sun); }
+    .destination:hover img { transform: scale(1.06); }
+    .destination.selected { border-color: var(--sun); box-shadow: 0 0 0 2px #f5d58b66; }
+    .destination .dest-emoji { position: absolute !important; top: 13px; left: 14px; font-size: 22px; }
+    .destination strong { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.2; }
+    .destination small { color: #e0e3de; font-size: 10px; }
+    .destination .stamp { position: absolute !important; right: 10px; top: 12px; padding: 4px 8px; border: 1px solid #fff8; border-radius: 99px; font-size: 9px; background: #12222c77; }
     .destination.selected .stamp { color: var(--sun); border-color: var(--sun); }
+    .travel-note { margin: 15px 0 0; color: var(--muted); font-size: 10px; }
+    .airport-board {
+      display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center;
+      margin: 20px 0; padding: 17px; border: 1px dashed #ffffff38; background: #101a2675;
+    }
+    .airport-stamp { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid var(--sun); border-radius: 50%; color: var(--sun); font-size: 10px; text-align: center; transform: rotate(-10deg); }
+    .airport-board h3 { margin: 0 0 3px; font: 500 18px var(--serif); }
+    .airport-board p { margin: 0; color: var(--muted); font-size: 11px; }
     .trip-summary { margin: 14px 0 0; font-size: 11px; color: var(--sea); min-height: 18px; }
     .trip-joke { text-align: center; font-family: var(--serif); font-size: clamp(18px, 5vw, 25px); margin: 27px 0 0; color: #e8e4dc; }
     .trip-joke em { color: var(--pink); font-style: normal; }
@@ -283,6 +350,52 @@
     .reward small { color: #c6c7c1; font-size: 9px; margin-top: 4px; }
     .scratch-card canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
     .scratch-hint { color: var(--muted); font-size: 10px; text-align: center; margin: 13px 0 0; }
+    .scratch-progress { min-height: 21px; margin: 9px 0 0; text-align: center; color: var(--sun); font-size: 11px; }
+    #quiz-reopen { display: flex; width: max-content; margin: 4px auto 0; }
+    #quiz-reopen[hidden] { display: none; }
+    .quiz-wrong { display: none; margin-top: 12px; color: #ffaaa0; font-size: 12px; }
+    .quiz-wrong.show { display: block; animation: appear .25s ease both; }
+    .rain-choice {
+      display: block; width: 36px; height: 23px; margin: 13px 0 0 auto; padding: 0;
+      border: 1px solid #ffffff36; border-radius: 4px; background: #101a26;
+      color: #d3c7a8; font: 9px/1 sans-serif; letter-spacing: .08em; cursor: pointer;
+    }
+    .rain-choice:hover, .rain-choice:focus-visible { color: var(--sun); border-color: var(--sun); outline: none; }
+    .slot-section { background: linear-gradient(180deg, #16232f, #241f2b 58%, #131e29); }
+    .slot-cabinet {
+      max-width: 720px; margin-inline: auto; padding: 22px;
+      border: 2px solid #f5d58b7a; border-radius: 24px 24px 9px 9px;
+      background: linear-gradient(145deg, #744b57, #3c303d 45%, #1c2a35);
+      box-shadow: inset 0 0 30px #f7e9c20d, 0 25px 70px #0005;
+    }
+    .slot-sign {
+      width: max-content; max-width: 100%; margin: 0 auto 17px; padding: 6px 16px;
+      border: 1px solid #ffe6a5; border-radius: 99px; color: #ffe6a5;
+      font: 500 11px/1.3 var(--serif); letter-spacing: .19em; text-align: center;
+      box-shadow: 0 0 17px #f5d58b28;
+    }
+    .slot-screen {
+      min-height: 130px; display: grid; place-items: center; padding: 18px;
+      border: 8px solid #c7a46d; border-radius: 14px; background: #f8efd9;
+      color: #2b3038; text-align: center;
+    }
+    .slot-screen p { margin: 0; font: 500 clamp(20px, 5vw, 29px)/1.45 var(--serif); }
+    .slot-screen.spinning p { animation: ticket-wobble .18s ease-in-out infinite alternate; }
+    @keyframes ticket-wobble { to { transform: translateY(-4px) rotate(1deg); filter: blur(.4px); } }
+    .slot-control-row { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 15px; }
+    .slot-control-row button {
+      border: 1px solid #f5d58b; border-radius: 99px; padding: 11px 20px;
+      color: #211e20; background: var(--sun); font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .slot-control-row button:disabled { opacity: .5; cursor: wait; }
+    .slot-control-row span { color: #f7e4c2; font-size: 10px; }
+    .slot-tickets { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 18px 0 0; }
+    .slot-ticket {
+      padding: 7px 10px; border: 1px dashed #ffffff47; border-radius: 4px;
+      color: #d6d3cc; background: #101a2670; font-size: 9px; opacity: .46; transition: .3s;
+    }
+    .slot-ticket.drawn { border-color: var(--sun); color: var(--sun); opacity: 1; background: #f5d58b14; animation: appear .4s ease both; }
+    .slot-footnote { margin: 12px 0 0; color: #b6bdc2; font-size: 10px; text-align: center; }
     .lottery {
       display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 15px;
       border: 1px solid #ffffff18; padding: 16px; margin-top: 25px; background: #101a2675;
@@ -364,6 +477,7 @@
       background: #31515b; color: #fff8df; font-size: 27px; cursor: pointer;
       box-shadow: 0 8px 24px #0a151b55;
     }
+    .lulu-button svg { width: 100%; height: 100%; padding: 8px; overflow: visible; }
     .lulu-button:active { transform: scale(.94); }
     .bubble-field { position: absolute; left: 105px; right: 10px; top: 58px; bottom: 10px; }
     .talk-bubble {
@@ -437,11 +551,44 @@
     .wish-ticket small { display: block; color: var(--sun); font-size: 9px; letter-spacing: .14em; }
     .wish-ticket p { margin: 6px 0 0; font: 17px/1.5 var(--serif); overflow-wrap: anywhere; }
     .wish-privacy { display: block; color: var(--muted); font-size: 9px; margin-top: 8px; }
+    .mascot-section { overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #9fdbcd16, transparent 56%), #172431; }
+    .mascot-stage {
+      position: relative; min-height: 360px; display: grid; place-items: center; overflow: hidden;
+      border: 1px solid #ffffff20; background: radial-gradient(ellipse, #9ccebf1d, transparent 68%), #101b26;
+    }
+    .mascot-stage::before, .mascot-stage::after {
+      content: ""; position: absolute; width: 240px; height: 240px; border: 1px dashed #f5d58b40; border-radius: 50%;
+      animation: mascot-orbit 18s linear infinite;
+    }
+    .mascot-stage::after { width: 310px; height: 310px; animation-direction: reverse; }
+    @keyframes mascot-orbit { to { transform: rotate(360deg); } }
+    .mascot-character {
+      position: relative; z-index: 1; width: 140px; height: 156px; border: 0; background: transparent;
+      cursor: pointer; animation: mascot-hop 2.4s ease-in-out infinite;
+    }
+    @keyframes mascot-hop { 0%, 100% { transform: translateY(3px) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+    .mascot-character svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 11px 17px #0005); }
+    .mascot-message {
+      position: absolute; z-index: 3; left: 50%; top: 24px; width: min(80%, 300px);
+      padding: 13px 17px; border: 1px solid #d6e8df; border-radius: 20px 20px 20px 4px;
+      color: #273139; background: #f5f0de; text-align: center; font: 14px/1.5 var(--serif);
+      opacity: 0; transform: translate(-50%, 10px) scale(.9); transition: .35s;
+    }
+    .mascot-message.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    .mascot-controls { position: absolute; z-index: 2; bottom: 17px; display: flex; gap: 8px; }
+    .mascot-controls button {
+      border: 1px solid #ffffff50; border-radius: 99px; padding: 8px 12px; color: var(--ink);
+      background: #14222dcc; font-size: 10px; cursor: pointer;
+    }
+    .mascot-controls button:hover { border-color: var(--sun); color: var(--sun); }
+    .mascot-stars { position: absolute; inset: 0; pointer-events: none; }
+    .mascot-star { position: absolute; animation: star-pop .7s ease-out forwards; }
+    @keyframes star-pop { from { opacity: 0; transform: scale(.2) rotate(0); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(-46px) scale(1.25) rotate(70deg); } }
 
     .childhood { background: #121e2a; }
     .childhood-layout { display: grid; grid-template-columns: .95fr 1.05fr; gap: 20px; align-items: center; }
     .childhood-photo { position: relative; }
-    .childhood-photo img { width: 100%; max-height: 530px; object-fit: cover; object-position: top; }
+    .childhood-photo img { width: 100%; max-height: 530px; object-fit: contain; object-position: center; background: #f7f4ec; }
     .ai-badge { position: absolute; top: 10px; left: 10px; padding: 5px 8px; color: #181c20; background: var(--sun); font-size: 9px; letter-spacing: .08em; }
     .childhood-copy { font-family: var(--serif); font-size: 19px; line-height: 1.75; }
     .childhood-copy p { margin: 0 0 12px; }
@@ -479,7 +626,8 @@
       display: grid; place-items: center; cursor: pointer; transition: transform .2s, border .2s;
     }
     .sticker:hover { transform: translateY(-5px) rotate(-5deg); border-color: var(--sun); }
-    .sticker span { font-size: 23px; line-height: 1; }
+    .sticker span { display: grid; place-items: center; width: 35px; height: 35px; }
+    .sticker svg { width: 100%; height: 100%; overflow: visible; }
     .sticker small { display: block; font-size: 8px; color: var(--muted); margin-top: 3px; }
     .sticker-message { text-align: center; min-height: 24px; color: var(--pink); font-size: 11px; margin-top: 12px; }
     .kiss-heart { position: fixed; z-index: 21; pointer-events: none; font-size: 22px; animation: floatup 1.3s ease-out forwards; }
@@ -572,7 +720,7 @@
       .hero { min-height: 93svh; padding-bottom: 58px; background-position: 54% center; }
       .hero-stamp { top: 15%; width: 68px; font-size: 8px; right: 18px; }
       .hero-stamp b { font-size: 18px; }
-      .camera-easter-egg { top: 34%; right: 17px; width: 57px; height: 51px; }
+      .camera-easter-egg { top: 23%; right: 14px; width: 102px; height: 96px; }
       .hero-copy { max-width: 320px; }
       .hero-actions { gap: 10px; }
       .button-secondary { padding: 11px 13px; font-size: 11px; }
@@ -581,6 +729,12 @@
       .film-controls { left: 14px; right: 14px; gap: 6px; }
       .film-control { padding: 9px 10px; font-size: 9px; }
       .film-counter { font-size: 9px; }
+      .memory-reel { padding: 8px; }
+      .memory-frame { height: min(112vw, 460px); }
+      .memory-caption { padding: 55px 13px 13px; }
+      .memory-caption p { font-size: 10px; }
+      .memory-controls { gap: 6px; }
+      .memory-controls button { padding: 8px 10px; font-size: 10px; }
       section { padding: 68px 0; }
       .opening { grid-template-columns: 1fr; gap: 19px; }
       .opening-photo, .opening-photo img { min-height: 390px; max-height: 54svh; }
@@ -603,7 +757,15 @@
       .beach-origin { grid-template-columns: 1fr; }
       .beach-origin img { min-height: 210px; max-height: 260px; }
       .beach-origin-copy { padding: 14px; }
-      .destination { min-height: 120px; padding: 10px; }
+      .destination { min-height: 190px; padding: 12px; }
+      .destination strong { font-size: 16px; }
+      .map-caption { font-size: 13px; }
+      .airport-board { padding: 12px; }
+      .slot-cabinet { padding: 14px; border-radius: 17px 17px 8px 8px; }
+      .slot-screen { min-height: 118px; padding: 12px; border-width: 6px; }
+      .mascot-stage { min-height: 330px; }
+      .mascot-stage::after { width: 270px; height: 270px; }
+      .mascot-message { top: 16px; font-size: 12px; }
       .gift-grid { gap: 6px; }
       .scratch-card { min-height: 138px; }
       .wish-gift { grid-template-columns: 82px 1fr; gap: 10px; padding: 13px; }
@@ -628,6 +790,11 @@
       .sticker { width: 52px; height: 52px; }
       .gift-grid { grid-template-columns: 1fr; }
       .scratch-card { min-height: 120px; }
+      .destination-grid { grid-template-columns: 1fr; }
+      .destination { min-height: 220px; }
+      .camera-easter-egg { top: 21%; right: 8px; width: 90px; height: 88px; }
+      .memory-controls button { padding-inline: 8px; }
+      .memory-dots { gap: 5px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -647,16 +814,20 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-stamp" aria-hidden="true">特别放映<br><b>01</b><br>只此一场</div>
       <button class="camera-easter-egg" id="camera-easter-egg" aria-label="点击相机，显影一张照片" aria-expanded="false">
-        <svg viewBox="0 0 84 68" role="img" aria-hidden="true">
-          <path d="M22 17 29 7h23l7 10" fill="#26313b" stroke="#f3ead7" stroke-width="2.5" stroke-linejoin="round"/>
-          <rect x="7" y="16" width="70" height="43" rx="8" fill="#39454e" stroke="#f3ead7" stroke-width="2.5"/>
-          <rect x="13" y="22" width="15" height="8" rx="3" fill="#87949a"/>
-          <circle cx="45" cy="37" r="15" fill="#1b252d" stroke="#c7d0cd" stroke-width="3"/>
-          <circle cx="45" cy="37" r="7" fill="#709299"/>
-          <circle cx="68" cy="25" r="3" fill="#ff8e83"/>
-          <path d="M34 59v4m22-4v4" stroke="#f3ead7" stroke-width="2"/>
+        <svg viewBox="0 0 140 118" role="img" aria-hidden="true">
+          <path d="M35 37 45 21h41l11 16" fill="#f3d9bd" stroke="#543e43" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="15" y="35" width="111" height="65" rx="17" fill="#f4a89e" stroke="#543e43" stroke-width="4"/>
+          <rect x="23" y="43" width="23" height="13" rx="5" fill="#fff1d2" stroke="#543e43" stroke-width="2"/>
+          <circle cx="76" cy="66" r="25" fill="#f8ead1" stroke="#543e43" stroke-width="4"/>
+          <circle cx="76" cy="66" r="16" fill="#9fcac3" stroke="#543e43" stroke-width="3"/>
+          <circle cx="76" cy="66" r="7" fill="#3c545d"/>
+          <circle cx="110" cy="50" r="5" fill="#f5d58b" stroke="#543e43" stroke-width="2"/>
+          <circle cx="51" cy="83" r="3" fill="#543e43"/><circle cx="66" cy="83" r="3" fill="#543e43"/>
+          <path d="M55 91q4 5 8 0M33 99v8m70-8v8" fill="none" stroke="#543e43" stroke-width="4" stroke-linecap="round"/>
+          <path d="m19 21 4-9 4 9 9 4-9 4-4 9-4-9-9-4z" fill="#fff3c4" stroke="#c59d58" stroke-width="2"/>
+          <path d="m112 17 3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#fff3c4" stroke="#c59d58" stroke-width="2"/>
         </svg>
-        <span class="camera-hint">点我看看</span>
+        <span class="camera-hint">咔嚓！有照片</span>
       </button>
       <div class="wrap hero-content">
         <span class="eyebrow">A LITTLE BOOK FOR MY FAVORITE PERSON</span>
@@ -683,7 +854,7 @@
           <blockquote>恋爱里重要的项目不少：<br>牵手、散步，和记得给手机<span>留够内存。</span></blockquote>
           <p class="microcopy">下面这些照片没有按上传顺序排。它们按“看了会笑一下”的顺序，重新坐好了。</p>
           <nav class="entry-pills" id="chapters" aria-label="网页目录">
-            <a href="#memories">回忆放映</a><a href="#craft">手作事故现场</a><a href="#sea">海边愿望</a><a href="#gifts">礼物刮刮乐</a><a href="#birthday">生日蛋糕</a>
+            <a href="#photo-film">回忆放映</a><a href="#craft">手作档案</a><a href="#sea">环球航线</a><a href="#gifts">刮刮乐</a><a href="#slot">祝福老虎机</a><a href="#mascots">动画彩蛋</a>
           </nav>
         </div>
       </div>
@@ -729,41 +900,37 @@
       </div>
     </section>
 
-    <section>
+    <section class="memory-section" id="photo-film">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">THE PHOTO WALL</span>
-          <h2>美貌与现场记录</h2>
-          <p class="section-intro">有些负责证明世界第一美人，有些负责证明男朋友也确实在场。点开看看。</p>
+          <span class="eyebrow">CHAPTER 02 · FRAME BY FRAME</span>
+          <h2>合照不排队，做成一段插片</h2>
+          <p class="section-intro">不把合照堆成墙了。像翻一格格小电影那样，点一下换场景：主角一直是你，摄影师努力不挡镜头。</p>
         </div>
-        <div class="gallery-grid" id="gallery">
-          <button class="photo-card" data-caption="世界第一美人。评审团意见高度一致。" aria-label="放大世界第一美人照片">
-            <img src="assets/7b397c3fa26bbc121cbe0f4dc1170447.jpg" alt="女朋友的近距离美照" loading="lazy"><span>世界第一美人</span><i class="expand">↗</i>
-          </button>
-          <button class="photo-card" aria-label="放大狗狗滤镜照片">
-            <img src="assets/439a2b248167e1ac3133e349956007c5.jpg" alt="女朋友戴狗狗滤镜的美照" loading="lazy"><i class="expand">↗</i>
-          </button>
-          <button class="photo-card" data-caption="女才女貌。旁边这位负责出镜，顺便蹭点才气和颜值。" aria-label="放大复古手机框情侣照片">
-            <img src="assets/3cb95f16633830b48baf8176de2140c4.jpg" alt="复古手机框里的情侣合照" loading="lazy"><span>女才女貌</span><i class="expand">↗</i>
-          </button>
-          <button class="photo-card" data-caption="海边 kiss。照片负责留档，未来负责把海看遍。" aria-label="放大海边 kiss 照片">
-            <img src="assets/fa16012e92cb160030ab85ff29877963.jpg" alt="夜色海边的 kiss" loading="lazy"><span>海边 kiss</span><i class="expand">↗</i>
-          </button>
-          <button class="photo-card" data-caption="一枚属于你们自己的小小纪念。" aria-label="放大 DIY 戒指牵手照片">
-            <img src="assets/9638f84fa11552569c78d49454af35a6.jpg" alt="一起 DIY 的戒指和夜间牵手" loading="lazy"><span>戒指已戴好，夜路继续</span><i class="expand">↗</i>
-          </button>
-          <button class="photo-card" data-caption="刚在一起时的热恋，建议列入手机相册重点保护对象。" aria-label="放大热恋照片">
-            <img src="assets/f4574a5242e665d69bcaea1c930fe64a.jpg" alt="刚在一起时的情侣合照" loading="lazy"><span>热恋初期存档</span><i class="expand">↗</i>
-          </button>
+        <div class="memory-reel">
+          <div class="memory-frame" id="memory-frame">
+            <img id="memory-slide-image" src="assets/7b397c3fa26bbc121cbe0f4dc1170447.jpg" alt="世界第一美人的个人照片" loading="lazy">
+            <div class="memory-caption">
+              <span class="memory-counter" id="memory-counter">01 / 09</span>
+              <h3 id="memory-title">世界第一美人</h3>
+              <p id="memory-description">评审团意见高度一致，男朋友没有投反对票的胆量。</p>
+            </div>
+          </div>
+          <div class="memory-controls">
+            <button id="memory-prev" aria-label="上一张回忆">← 上一格</button>
+            <button id="memory-next" aria-label="下一张回忆">下一格 →</button>
+            <button id="memory-play" aria-pressed="false">▶ 自动放映</button>
+            <div class="memory-dots" id="memory-dots" aria-label="选择回忆片段"></div>
+          </div>
         </div>
-        <p class="gallery-foot">相册排序经过人工挑选；照片本人拒绝按照文件名出场。</p>
+        <p class="gallery-foot">照片转场：建议打开声音，但没有声音也能看懂。回忆由你们主演，吐槽仅供男朋友自娱。</p>
       </div>
     </section>
 
     <section class="craft-section" id="craft">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">CHAPTER 02 · HANDMADE WITH LOVE(ISH)</span>
+          <span class="eyebrow">CHAPTER 03 · HANDMADE WITH LOVE(ISH)</span>
           <h2>手作事故现场</h2>
           <p class="section-intro">礼物不一定要完美，毕竟手艺可以慢慢练，诚意已经提前交卷。</p>
         </div>
@@ -791,33 +958,57 @@
     <section class="dream-section" id="sea">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">CHAPTER 03 · SEA YOU SOON</span>
-          <h2>海边护照：待你一起解锁</h2>
-          <p class="section-intro">从已经一起去过的海边出发，把世界各地想一起看的海收进愿望清单。点地点盖一枚“以后一起去”的章。</p>
+          <span class="eyebrow">CHAPTER 04 · OUR WORLD TOUR</span>
+          <h2>下一站，和你一起出发</h2>
+          <p class="section-intro">从已经一起看过的海开始，给未来画一条长长的航线。点亮目的地，小飞机就去替我们先探探路。</p>
         </div>
         <div class="map-card">
-          <div class="map-topline"><span>OUR VERY UNOFFICIAL SEA MAP</span><strong id="trip-count">0 个愿望已盖章</strong></div>
+          <div class="map-topline"><span>THE MAP OF SOME DAY, TOGETHER</span><strong id="trip-count">0 个愿望已盖章</strong></div>
           <article class="beach-origin">
             <img src="assets/c4c05c2633349f84bc77dff6b009e10e.jpg" alt="你们一起去海边的照片" loading="lazy">
             <div class="beach-origin-copy">
-              <span class="eyebrow">FIRST SEA MEMORY · 2026.06.13</span>
+              <span class="eyebrow">OUR FIRST SEA · 2026.06.13</span>
               <h3>已打卡：一起去过海边</h3>
-              <p>下一项计划：再去很多很多次。目的地先收藏，攻略可以慢慢做。</p>
+              <p>现在从这张照片出发。未来的地图还有好多空白，正好留着一起填。</p>
             </div>
           </article>
           <div class="map-visual" aria-label="象征未来旅行的海面路线图">
             <i class="map-dot one"></i><i class="map-dot two"></i><i class="map-dot three"></i>
-            <span class="map-caption">下一站：由你挑一片喜欢的海。</span>
+            <span class="map-plane" aria-hidden="true">✈</span>
+            <span class="map-caption">起飞目的地：我们想去的每一个地方。</span>
           </div>
           <div class="destination-grid">
-            <button class="destination" data-place="马尔代夫"><span class="dest-emoji">🐚</span><strong>马尔代夫</strong><small>环礁蓝海 · 沙屋日落</small><span class="stamp">未打卡</span></button>
-            <button class="destination" data-place="博拉博拉岛"><span class="dest-emoji">🌺</span><strong>博拉博拉岛</strong><small>泻湖与奥特马努山</small><span class="stamp">未打卡</span></button>
-            <button class="destination" data-place="塞舌尔"><span class="dest-emoji">🪨</span><strong>塞舌尔 · 德阿让</strong><small>花岗岩海岸和清澈海水</small><span class="stamp">未打卡</span></button>
-            <button class="destination" data-place="希腊纳瓦吉奥"><span class="dest-emoji">⛵</span><strong>希腊 · 纳瓦吉奥</strong><small>悬崖围住的一湾蓝</small><span class="stamp">未打卡</span></button>
-            <button class="destination" data-place="波西塔诺"><span class="dest-emoji">🍋</span><strong>意大利 · 波西塔诺</strong><small>彩色山城和地中海</small><span class="stamp">未打卡</span></button>
-            <button class="destination" data-place="莱利海滩"><span class="dest-emoji">🌴</span><strong>泰国 · 莱利海滩</strong><small>石灰岩峭壁和落日</small><span class="stamp">未打卡</span></button>
+            <button class="destination" data-place="马尔代夫">
+              <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="马尔代夫海岛和蓝绿色海水" loading="lazy">
+              <span class="dest-emoji">🐚</span><strong>马尔代夫</strong><small>环礁蓝海 · 水上屋日落</small><span class="stamp">未打卡</span>
+            </button>
+            <button class="destination" data-place="新疆赛里木湖">
+              <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="雪山环绕的高山湖泊风景" loading="lazy">
+              <span class="dest-emoji">🏔️</span><strong>新疆 · 赛里木湖</strong><small>雪山映湖 · 把蓝色看个够</small><span class="stamp">未打卡</span>
+            </button>
+            <button class="destination" data-place="云南香格里拉">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="高耸群山和云雾缭绕的山谷" loading="lazy">
+              <span class="dest-emoji">☁️</span><strong>云南 · 香格里拉</strong><small>雪山草甸 · 慢慢走，不赶路</small><span class="stamp">未打卡</span>
+            </button>
+            <button class="destination" data-place="江西南昌">
+              <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="城市夜色与灯光倒影" loading="lazy">
+              <span class="dest-emoji">🌃</span><strong>江西 · 南昌</strong><small>逛逛城市夜景 · 一起吃点好的</small><span class="stamp">未打卡</span>
+            </button>
+            <button class="destination" data-place="海南三亚">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="阳光下的热带海滩和清澈海水" loading="lazy">
+              <span class="dest-emoji">🌴</span><strong>海南 · 三亚</strong><small>晒太阳、看海、把烦恼晒没</small><span class="stamp">未打卡</span>
+            </button>
+            <button class="destination" data-place="挪威极光">
+              <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="挪威夜空中的绿色极光" loading="lazy">
+              <span class="dest-emoji">🌌</span><strong>挪威 · 追极光</strong><small>等一场极光，也等你说冷了</small><span class="stamp">未打卡</span>
+            </button>
           </div>
+          <p class="travel-note">风景图为 Unsplash 在线预览，实际景点照片以目的地为准；首次加载图片需要联网。</p>
           <p class="trip-summary" id="trip-summary" aria-live="polite">愿望清单目前空白，适合从第一站开始。</p>
+        </div>
+        <div class="airport-board">
+          <div class="airport-stamp">登机牌<br>双人份</div>
+          <div><h3>世界很大，慢慢一起逛</h3><p>今天先用手指选目的地，未来再拿护照、买车票。行程可以很远，饭还是要按时吃。</p></div>
         </div>
         <div class="future-home">
           <div class="home-stop"><span>🏊</span><b>今天：Evan 家的泳池</b><small>先体验一下别人家的梦</small></div>
@@ -832,9 +1023,9 @@
     <section class="interactive-section" id="gifts">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">CHAPTER 04 · SMALL SURPRISES</span>
-          <h2>刮开看看，礼物不赖账</h2>
-          <p class="section-intro">每张卡都能刮开。奖品以“认真兑现”为准，不接受把抱抱券转卖给本人。</p>
+          <span class="eyebrow">CHAPTER 05 · SMALL SURPRISES</span>
+          <h2>先刮三张礼物券</h2>
+          <p class="section-intro">每张都是真心（和一点点幻想）做的。刮完三张，最后还有一道寿星专属选择题。</p>
         </div>
         <div class="gift-grid">
           <div class="scratch-card">
@@ -850,19 +1041,9 @@
             <canvas role="button" tabindex="0" aria-label="刮开大明星礼物卡"></canvas>
           </div>
         </div>
-        <p class="scratch-hint">用手指/鼠标涂开卡片 · 刮开超过一半即可查看礼物</p>
-        <div class="slot-machine">
-          <div class="slot-layout">
-            <div class="slot-reels" aria-label="生日限定爱情老虎机">
-              <div class="slot-reel" id="slot-reel-1">老婆<br>金榜</div>
-              <div class="slot-reel" id="slot-reel-2">每日<br>开心</div>
-              <div class="slot-reel" id="slot-reel-3">永远<br>爱你</div>
-            </div>
-            <button class="slot-lever" id="draw-prize" aria-label="拉动爱情老虎机">拉</button>
-          </div>
-          <div class="slot-result" id="prize-result" aria-live="polite">寿星专属券 · 拉一下就有</div>
-          <button class="rain-secret" id="rain-secret" aria-label="隐藏彩蛋按钮 rain">rain</button>
-        </div>
+        <p class="scratch-hint">用手指或鼠标涂开，刮开超过一半即可显影</p>
+        <p class="scratch-progress" id="scratch-progress" aria-live="polite">礼物已显影 0 / 3</p>
+        <button class="button-secondary" id="quiz-reopen" type="button" hidden>再看看那道隐藏选择题</button>
         <div class="wish-gift locked" id="wish-gift">
           <button class="gift-box-trigger" id="wish-gift-trigger" aria-expanded="false" aria-controls="wish-form" aria-label="打开礼物盒，填写一张空白愿望支票">
             <span class="gift-box-lid" aria-hidden="true"></span><span class="gift-box-base" aria-hidden="true"></span>
@@ -887,17 +1068,37 @@
       </div>
     </section>
 
+    <section class="slot-section" id="slot">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 06 · THE BIRTHDAY LUCKY MACHINE</span>
+          <h2>今日好运，逐条出奖</h2>
+          <p class="section-intro">拉一下，吐出一张祝福券。每条都不重样，抽完十几条就是一整袋好运——机器不收硬币，只收笑一下。</p>
+        </div>
+        <div class="slot-cabinet">
+          <div class="slot-sign">LOVE JACKPOT · 寿星限定</div>
+          <div class="slot-screen" id="slot-screen"><p id="slot-message">把手柄拉下来，看看今天掉出哪条好运。</p></div>
+          <div class="slot-control-row">
+            <button id="draw-prize" aria-label="拉老虎机，抽一条祝福">拉一下，抽祝福</button>
+            <span id="slot-count">还剩 15 张</span>
+          </div>
+          <div class="slot-tickets" id="slot-tickets" aria-label="已抽到的祝福券"></div>
+          <p class="slot-footnote">抽到的祝福都会留在这页，不会因为重刷就被老板收回。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="childhood" id="childhood">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">CHAPTER 05 · A LITTLE TIME MACHINE</span>
+          <span class="eyebrow">CHAPTER 07 · A LITTLE TIME MACHINE</span>
           <h2>如果小时候就认识</h2>
-          <p class="section-intro">一张 AI 创意合成图，把两颗小脑袋先放进同一只面包圈。此处纯属脑洞，不是童年合照。</p>
+          <p class="section-intro">你刚发来的甜甜圈夹心图，小时候的我们已经提前合影了。小时候没赶上的生日，就从现在开始补上拥抱和蛋糕。</p>
         </div>
         <div class="childhood-layout">
           <div class="childhood-photo">
-            <img src="assets/11dde62d70ed769695526fe4b71dd771.jpg" alt="AI 生成的童年创意图：两位小朋友像面包夹心一样探出头" loading="lazy">
-            <span class="ai-badge">AI 创意图 · 非真实合照</span>
+            <img src="assets/childhood-doughnut-composite.jpg" alt="用户提供的童年甜甜圈夹心创意照片，两位小朋友戴着面包圈" loading="lazy">
+            <span class="ai-badge">小时候的我们 · 甜甜圈夹心版</span>
           </div>
           <div class="childhood-copy">
             <p>如果小时候就认识，<br>我大概会把生日蛋糕分你一半。</p>
@@ -910,17 +1111,56 @@
       </div>
     </section>
 
+    <section class="mascot-section" id="mascots">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 08 · MASCOT POST OFFICE</span>
+          <h2>黄色团子快递站</h2>
+          <p class="section-intro">先让原创小团子噜噜来值班。点它收一条俏皮语音泡泡；转转旁边的小按钮，还有不同动画彩蛋。</p>
+        </div>
+        <div class="mascot-stage">
+          <div class="mascot-message" id="mascot-message" role="status">团子噜噜已上线：今日职责是负责可爱，顺便监督蛋糕。</div>
+          <div class="mascot-stars" id="mascot-stars" aria-hidden="true"></div>
+          <button class="mascot-character" id="mascot-character" aria-label="点击黄色团子，收一条生日留言">
+            <svg viewBox="0 0 160 180" role="img" aria-label="原创黄色圆滚滚小团子">
+              <path d="M47 48C31 13 54 4 69 44M92 43c9-38 39-35 31 9" fill="#ffd95e" stroke="#674b4a" stroke-width="5" stroke-linecap="round"/>
+              <path d="M35 83c0-32 19-51 46-51 29 0 47 20 47 52v30c0 25-18 40-48 40s-48-15-48-40z" fill="#ffdc67" stroke="#674b4a" stroke-width="5"/>
+              <ellipse cx="63" cy="91" rx="4" ry="6" fill="#453a39"/><ellipse cx="99" cy="91" rx="4" ry="6" fill="#453a39"/>
+              <path d="M73 105q8 8 16 0" fill="none" stroke="#674b4a" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="52" cy="105" rx="8" ry="4" fill="#ef9a91"/><ellipse cx="110" cy="105" rx="8" ry="4" fill="#ef9a91"/>
+              <path d="M39 132q-15 9-22-1m104 1q17 8 24-2" fill="none" stroke="#674b4a" stroke-width="5" stroke-linecap="round"/>
+              <path d="M62 145q18 11 36 0" fill="none" stroke="#f8f2d9" stroke-width="5" stroke-linecap="round"/>
+              <path d="m22 50 5-10 5 10 10 5-10 5-5 10-5-10-10-5zm118 29 4-8 4 8 8 4-8 4-4 8-4-8-8-4z" fill="#fff1b2" stroke="#d1a947" stroke-width="2"/>
+            </svg>
+          </button>
+          <div class="mascot-controls">
+            <button id="mascot-spin">让团子转一圈</button>
+            <button id="mascot-message-next">再拆一条留言</button>
+            <button id="mascot-confetti">撒一把彩纸</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="notes-section" id="birthday">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">CHAPTER 06 · TEAR, KEEP, MAKE A CAKE</span>
+          <span class="eyebrow">CHAPTER 09 · TEAR, KEEP, MAKE A CAKE</span>
           <h2>撕下小纸条，拼一块生日蛋糕</h2>
           <p class="section-intro">每张纸条是一句小小的认真。点开后把它收进蛋糕；全部收齐，生日彩蛋就会出现。</p>
         </div>
         <div class="lulu-panel" id="lulu-panel">
           <h3>噜噜的气泡祝福机</h3>
           <p>点一下噜噜，气泡把俏皮话吐出来；点开每个气泡，就会多出一块蛋糕。</p>
-          <button class="lulu-button" id="lulu-button" aria-label="让噜噜吐泡泡">🐰</button>
+          <button class="lulu-button" id="lulu-button" aria-label="让黄色团子噜噜吐泡泡">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M37 37C27 7 47 4 55 35M70 35C75 5 98 11 84 41" fill="#ffdc67" stroke="#674b4a" stroke-width="4" stroke-linecap="round"/>
+              <path d="M23 61c0-23 16-39 37-39s38 16 38 40v21c0 20-15 30-38 30S23 103 23 82z" fill="#ffdc67" stroke="#674b4a" stroke-width="4"/>
+              <circle cx="47" cy="68" r="3" fill="#453a39"/><circle cx="73" cy="68" r="3" fill="#453a39"/>
+              <path d="M53 80q7 7 14 0" fill="none" stroke="#674b4a" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="38" cy="79" rx="6" ry="3" fill="#ef9a91"/><ellipse cx="82" cy="79" rx="6" ry="3" fill="#ef9a91"/>
+            </svg>
+          </button>
           <div class="bubble-field" id="bubble-field"></div>
           <div class="bubble-cake" id="bubble-cake" aria-live="polite">🎂</div>
         </div>
@@ -941,9 +1181,15 @@
           </div>
         </div>
         <div class="sticker-area" aria-label="点击角色贴纸触发小彩蛋">
-          <button class="sticker" data-msg="奶龙：本龙负责看着蛋糕，防止男朋友偷吃。"><span>🐲</span><small>奶龙能量</small></button>
-          <button class="sticker" data-msg="噜噜：今日任务——把快乐贴满整页。"><span>🐰</span><small>噜噜贴纸</small></button>
-          <button class="sticker" data-msg="皮卡丘：给未来旅行充电中，电量 100%。"><span>⚡</span><small>皮卡丘电量</small></button>
+          <button class="sticker" data-msg="小龙巡逻员：蛋糕安全，男朋友的手先放下。">
+            <span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m9 12 2-8 8 6m4 0 8-6 2 9" fill="#9ad0bd" stroke="#465b55" stroke-width="2.5"/><path d="M7 21c0-9 5-15 13-15s13 6 13 15v7c0 6-5 9-13 9S7 34 7 28z" fill="#9ad0bd" stroke="#465b55" stroke-width="2.5"/><circle cx="15" cy="21" r="1.7"/><circle cx="25" cy="21" r="1.7"/><path d="M16 27q4 4 8 0" fill="none" stroke="#465b55" stroke-width="2"/></svg></span><small>小龙巡逻员</small>
+          </button>
+          <button class="sticker" data-msg="黄团子噜噜：今天的任务是吐泡泡，顺便把快乐扩散一下。">
+            <span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 12 10 3l9 7m3 0 8-7-1 10" fill="#ffdc67" stroke="#674b4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M7 20c0-8 5-13 13-13s13 5 13 13v8c0 6-5 9-13 9S7 34 7 28z" fill="#ffdc67" stroke="#674b4a" stroke-width="2.5"/><circle cx="15" cy="21" r="1.5"/><circle cx="25" cy="21" r="1.5"/><path d="M16 27q4 4 8 0" fill="none" stroke="#674b4a" stroke-width="2"/></svg></span><small>黄团子噜噜</small>
+          </button>
+          <button class="sticker" data-msg="闪电小星：给未来旅行充电中，电量 100%。">
+            <span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m22 3-14 20h10l-2 14 16-22H21z" fill="#f5d58b" stroke="#705a3b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="14" cy="22" r="1.3"/><circle cx="24" cy="22" r="1.3"/></svg></span><small>闪电小星</small>
+          </button>
         </div>
         <p class="sticker-message" id="sticker-message" aria-live="polite">角色贴纸是小彩蛋，照片才是主角。</p>
       </div>
@@ -1011,13 +1257,15 @@
     <div class="rain-quiz">
       <span class="eyebrow">HIDDEN EASTER EGG · 选择题</span>
       <h3>今天的神秘关键词是谁？</h3>
-      <p>选对才能解锁愿望清单支票；选错，生日惊喜会取消。</p>
+      <p>下面哪一份礼物是你真正想要的？每个答案都藏着结局。</p>
       <div class="rain-options">
-        <button data-answer="sun">Sun</button>
-        <button data-answer="rain">Rain</button>
-        <button data-answer="moon">Moon</button>
+        <button data-answer="wrong">一个亿</button>
+        <button data-answer="wrong">带泳池的大平层</button>
+        <button data-answer="wrong">1米8腹肌大明星</button>
       </div>
-      <button class="rain-close" id="rain-close" aria-label="关闭选择题">×</button>
+      <p class="quiz-wrong" id="quiz-wrong" role="status">回答错误！礼物作废，生日惊喜取消。</p>
+      <button class="rain-choice" id="rain-choice" aria-label="选择隐藏答案 Rain">rain</button>
+      <button class="rain-close" id="rain-close" aria-label="稍后再答">稍后再答</button>
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
@@ -1034,17 +1282,29 @@
       lotteryPrizes: [
         "老婆高考金榜题名",
         "每天开开心心",
-        "永远有一个爱你的老公"
+        "永远有一个爱你的老公",
+        "考试稳稳发挥，难题先礼貌握个手",
+        "睡饱吃好，幸福指数一路飙升",
+        "每个普通日子都能捡到一点小开心",
+        "所有努力慢慢开花，所有愿望逐个打卡",
+        "今天的烦恼排队领号，明天再处理",
+        "想去的地方，一站一站去",
+        "永远做被偏爱、被支持的寿星",
+        "笑起来好看，不笑也好看（证据很多）",
+        "无论在哪，回头都有人站你这边",
+        "好运常来，奶茶加料",
+        "愿你平安健康，心里总有光",
+        "生日快乐，万事胜意"
       ],
       noteMessages: [
-        "小纸条内容待你填写 1",
-        "小纸条内容待你填写 2",
-        "小纸条内容待你填写 3",
-        "小纸条内容待你填写 4",
-        "小纸条内容待你填写 5",
-        "小纸条内容待你填写 6"
+        "今天你最大，蛋糕也听你的。",
+        "愿你考试顺利，难题自己先紧张。",
+        "想去的地方，一个一个一起打卡。",
+        "不开心可以暂存，快乐请立即签收。",
+        "你负责闪闪发光，我负责鼓掌到手酸。",
+        "以前错过的生日，以后都不再错过。"
       ],
-      birthdayWish: "这段生日心愿等你来写。打开 index.html，修改 birthdayContent.birthdayWish。"
+      birthdayWish: "以前错过的生日，以后都不会错过。蛋糕口味由你定，打火机我来找。"
     };
 
     $$(".scratch-card").forEach((card, index) => {
@@ -1066,6 +1326,74 @@
     };
     window.addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
+
+    const revealObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      }), { threshold: .12 })
+      : null;
+    $$(".section-head, .moment, .artifact, .relic, .airport-board, .destination, .future-home, .scratch-card, .note").forEach(element => {
+      element.classList.add("reveal");
+      if (revealObserver) revealObserver.observe(element);
+      else element.classList.add("in-view");
+    });
+
+    const memoryScenes = [
+      { src: "assets/7b397c3fa26bbc121cbe0f4dc1170447.jpg", alt: "女朋友的近距离美照", title: "世界第一美人", description: "评审团意见高度一致，男朋友没有投反对票的胆量。" },
+      { src: "assets/439a2b248167e1ac3133e349956007c5.jpg", alt: "女朋友戴狗狗滤镜的照片", title: "今天是狗狗系美少女", description: "滤镜很努力，但本人还是赢得很轻松。" },
+      { src: "assets/3cb95f16633830b48baf8176de2140c4.jpg", alt: "复古手机框情侣合照", title: "女才女貌", description: "旁边这位负责出镜，顺便蹭点才气和颜值。" },
+      { src: "assets/fa16012e92cb160030ab85ff29877963.jpg", alt: "夜色海边 kiss 的合照", title: "海边 kiss", description: "照片负责留档，未来负责把海看遍。" },
+      { src: "assets/9638f84fa11552569c78d49454af35a6.jpg", alt: "戴着 DIY 戒指的夜间牵手照片", title: "戒指戴好，夜路继续", description: "一枚自己做的戒指，顺便把普通夜晚也做成纪念日。" },
+      { src: "assets/f4574a5242e665d69bcaea1c930fe64a.jpg", alt: "热恋初期亲密合照", title: "热恋初期存档", description: "建议列入相册重点保护对象，支持反复回看。" },
+      { src: "assets/031e2341837c5ef908c25f37f4eca13b.jpg", alt: "第一次一起拍的大头贴", title: "第一次拍大头贴", description: "四格太少，给后续拍贴留点空间。" },
+      { src: "assets/ed7b4ff0379ccb0e19b36daf86836471.jpg", alt: "第一次一起去 KTV 的合照", title: "KTV 首演", description: "主唱：我。评审：老婆。结果：本人认为表现稳定。" },
+      { src: "assets/childhood-doughnut-composite.jpg", alt: "你发来的童年甜甜圈夹心创意照片", title: "小时候的我们", description: "Be happy forever with you. 小时候先夹进甜甜圈，长大后一起去看世界。" }
+    ];
+    let activeMemoryScene = 0;
+    let memoryTimer = null;
+    function showMemory(index) {
+      activeMemoryScene = (index + memoryScenes.length) % memoryScenes.length;
+      const scene = memoryScenes[activeMemoryScene];
+      const frame = $("#memory-frame");
+      frame.classList.add("changing");
+      window.setTimeout(() => {
+        const image = $("#memory-slide-image");
+        image.src = scene.src;
+        image.alt = scene.alt;
+        $("#memory-title").textContent = scene.title;
+        $("#memory-description").textContent = scene.description;
+        $("#memory-counter").textContent = `${String(activeMemoryScene + 1).padStart(2, "0")} / ${String(memoryScenes.length).padStart(2, "0")}`;
+        $$("#memory-dots button").forEach((dot, dotIndex) => {
+          dot.classList.toggle("active", dotIndex === activeMemoryScene);
+          dot.setAttribute("aria-current", dotIndex === activeMemoryScene ? "true" : "false");
+        });
+        frame.classList.remove("changing");
+      }, 180);
+    }
+    memoryScenes.forEach((scene, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = index === 0 ? "active" : "";
+      dot.setAttribute("aria-label", `播放第 ${index + 1} 格：${scene.title}`);
+      dot.addEventListener("click", () => showMemory(index));
+      $("#memory-dots").append(dot);
+    });
+    $("#memory-prev").addEventListener("click", () => showMemory(activeMemoryScene - 1));
+    $("#memory-next").addEventListener("click", () => showMemory(activeMemoryScene + 1));
+    $("#memory-play").addEventListener("click", event => {
+      const playing = Boolean(memoryTimer);
+      if (playing) {
+        window.clearInterval(memoryTimer);
+        memoryTimer = null;
+      } else {
+        memoryTimer = window.setInterval(() => showMemory(activeMemoryScene + 1), 4200);
+      }
+      event.currentTarget.textContent = playing ? "▶ 自动放映" : "Ⅱ 暂停放映";
+      event.currentTarget.setAttribute("aria-pressed", String(!playing));
+    });
 
     const modal = $("#photo-modal");
     const modalImage = $("#modal-image");
@@ -1134,6 +1462,7 @@
     }
 
     const destinations = $$(".destination");
+    $$(".destination img").forEach(image => image.addEventListener("error", () => { image.style.display = "none"; }));
     destinations.forEach(button => button.addEventListener("click", () => {
       button.classList.toggle("selected");
       const selected = destinations.filter(item => item.classList.contains("selected"));
@@ -1141,9 +1470,19 @@
       destinations.filter(item => !item.classList.contains("selected")).forEach(item => $(".stamp", item).textContent = "未打卡");
       $("#trip-count").textContent = `${selected.length} 个愿望已盖章`;
       $("#trip-summary").textContent = selected.length
-        ? `下一站候选：${selected.map(item => item.dataset.place).join("、")}。具体去哪，老婆说了算。`
+        ? `小飞机已收到目的地：${selected.map(item => item.dataset.place).join("、")}。路线由寿星亲自批复。`
         : "愿望清单目前空白，适合从第一站开始。";
+      const plane = $(".map-plane");
+      plane.style.animation = "none";
+      requestAnimationFrame(() => { plane.style.animation = ""; });
     }));
+
+    const revealedScratch = new Set();
+    function openGiftQuiz() {
+      $("#quiz-wrong").classList.remove("show");
+      rainModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
 
     $$(".scratch-card canvas").forEach(canvas => {
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -1156,8 +1495,16 @@
         canvas.style.transition = "opacity .45s";
         canvas.style.opacity = "0";
         setTimeout(() => { canvas.style.display = "none"; }, 470);
-        const reward = birthdayContent.scratchRewards[$$(".scratch-card").indexOf(card)];
+        const cardIndex = $$(".scratch-card").indexOf(card);
+        const reward = birthdayContent.scratchRewards[cardIndex];
+        revealedScratch.add(cardIndex);
+        $("#scratch-progress").textContent = `礼物已显影 ${revealedScratch.size} / ${$$(".scratch-card").length}`;
         showToast(reward?.title ? "礼物已解锁，记得兑现哦。" : "礼物券已打开；奖品内容等你填写。");
+        if (revealedScratch.size === $$(".scratch-card").length) {
+          $("#scratch-progress").textContent = "三份礼物都显影了：最后一道题，认真选哦。";
+          $("#quiz-reopen").hidden = false;
+          window.setTimeout(openGiftQuiz, 600);
+        }
       };
       const paintCover = () => {
         const rect = card.getBoundingClientRect();
@@ -1216,48 +1563,46 @@
       window.addEventListener("resize", () => { if (!opened) paintCover(); });
     });
 
-    const slotReels = [$("#slot-reel-1"), $("#slot-reel-2"), $("#slot-reel-3")];
+    const slotScreen = $("#slot-screen");
+    const slotMessage = $("#slot-message");
+    const slotCount = $("#slot-count");
+    let remainingPrizes = [...birthdayContent.lotteryPrizes];
     let slotSpinning = false;
+    birthdayContent.lotteryPrizes.forEach(prize => {
+      const ticket = document.createElement("span");
+      ticket.className = "slot-ticket";
+      ticket.textContent = "未抽取 · 好运待领";
+      ticket.dataset.prize = prize;
+      $("#slot-tickets").append(ticket);
+    });
+    slotCount.textContent = `还剩 ${remainingPrizes.length} 张`;
+    $("#draw-prize").disabled = remainingPrizes.length === 0;
     $("#draw-prize").addEventListener("click", () => {
-      if (slotSpinning || !birthdayContent.lotteryPrizes.length) return;
+      if (slotSpinning || !remainingPrizes.length) return;
       slotSpinning = true;
       $("#draw-prize").disabled = true;
-      slotReels.forEach(reel => reel.classList.add("spinning"));
-      $("#prize-result").textContent = "转盘努力工作中…";
-
-      const prize = birthdayContent.lotteryPrizes[Math.floor(Math.random() * birthdayContent.lotteryPrizes.length)];
-      const reelTexts = [
-        ["🍀", "老婆", "金榜"],
-        ["☀️", "开心", "快乐"],
-        ["♥", "爱你", "老公"]
-      ];
-      const finalIndex = birthdayContent.lotteryPrizes.indexOf(prize);
-      const selectedTexts = [
-        prize === "老婆高考金榜题名" ? "老婆<br>金榜题名" : reelTexts[0].join("<br>"),
-        prize === "每天开开心心" ? "每天<br>开开心心" : reelTexts[1].join("<br>"),
-        prize === "永远有一个爱你的老公" ? "永远<br>爱你的老公" : reelTexts[2].join("<br>")
-      ];
-
-      let ticks = 0;
-      const spinTimer = setInterval(() => {
-        ticks++;
-        slotReels.forEach((reel, index) => {
-          const options = reelTexts[index];
-          reel.innerHTML = ticks % 2 ? `${options[0]}<br>${options[1]}` : `${options[1]}<br>${options[2]}`;
-        });
-      }, 110);
-
-      setTimeout(() => {
-        clearInterval(spinTimer);
-        slotReels.forEach((reel, index) => {
-          reel.classList.remove("spinning");
-          reel.innerHTML = selectedTexts[finalIndex === index ? index : 0];
-        });
-        $("#prize-result").textContent = `寿星抽中了：${prize}`;
+      slotScreen.classList.add("spinning");
+      const prizeIndex = Math.floor(Math.random() * remainingPrizes.length);
+      const prize = remainingPrizes.splice(prizeIndex, 1)[0];
+      const previews = ["好运加载中…", "寿星专属掉落中…", "抽奖机在认真摇晃…"];
+      let previewIndex = 0;
+      const ticker = window.setInterval(() => {
+        slotMessage.textContent = previews[previewIndex++ % previews.length];
+      }, 180);
+      window.setTimeout(() => {
+        window.clearInterval(ticker);
+        slotScreen.classList.remove("spinning");
+        slotMessage.textContent = prize;
+        const ticket = $$(".slot-ticket").find(item => item.dataset.prize === prize);
+        ticket.classList.add("drawn");
+        ticket.textContent = `✓ ${prize}`;
+        slotCount.textContent = remainingPrizes.length
+          ? `还剩 ${remainingPrizes.length} 张`
+          : "今日好运已全部签收 ✦";
+        $("#draw-prize").disabled = remainingPrizes.length === 0;
         slotSpinning = false;
-        $("#draw-prize").disabled = false;
-        releaseConfetti(24);
-      }, 1500);
+        releaseConfetti(14);
+      }, 1450);
     });
 
     $("#wish-button").addEventListener("click", () => {
@@ -1279,7 +1624,8 @@
         return;
       }
       const wishes = wish.split(/\n+/).map(item => item.trim()).filter(Boolean).slice(0, 3);
-      if (!wishes.length) {
+      if (wishes.length !== 3) {
+        showToast("还差几格愿望呢，写满三条再收下支票。");
         $("#wish-input").focus();
         return;
       }
@@ -1290,12 +1636,7 @@
     });
 
     const rainModal = $("#rain-modal");
-    $("#rain-secret").addEventListener("click", () => {
-      rainModal.querySelector("h3").textContent = "今天的神秘关键词是谁？";
-      rainModal.querySelector("p").textContent = "选对才能解锁愿望清单支票；选错，生日惊喜会取消。";
-      rainModal.classList.add("open");
-      document.body.style.overflow = "hidden";
-    });
+    $("#quiz-reopen").addEventListener("click", openGiftQuiz);
     $("#rain-close").addEventListener("click", () => {
       rainModal.classList.remove("open");
       document.body.style.overflow = "";
@@ -1307,21 +1648,21 @@
       }
     });
     $$(".rain-options button").forEach(button => button.addEventListener("click", () => {
-      if (button.dataset.answer === "rain") {
-        rainModal.classList.remove("open");
-        document.body.style.overflow = "";
-        wishGift.classList.remove("locked");
-        wishGift.classList.add("open");
-        $("#wish-gift-trigger").setAttribute("aria-expanded", "true");
-        $("#wish-gift").scrollIntoView({ behavior: "smooth", block: "center" });
-        showToast("彩蛋解锁：可以填三张愿望了。");
-        releaseConfetti(35);
-      } else {
-        rainModal.querySelector("h3").textContent = "生日惊喜取消";
-        rainModal.querySelector("p").textContent = "礼物作废。再找找那个小小的隐藏答案。";
-        showToast("答案不对，礼物作废。");
-      }
+      $("#quiz-wrong").classList.add("show");
+      $("#quiz-wrong").textContent = "回答错误！礼物作废，生日惊喜取消。还要继续找隐藏彩蛋吗？";
+      showToast("回答错误！礼物作废。");
     }));
+    $("#rain-choice").addEventListener("click", () => {
+      rainModal.classList.remove("open");
+      document.body.style.overflow = "";
+      wishGift.classList.remove("locked");
+      wishGift.classList.add("open");
+      $("#wish-gift-trigger").setAttribute("aria-expanded", "true");
+      $("#wish-gift").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("#wish-input").focus({ preventScroll: true });
+      showToast("隐藏礼物已解锁：三格愿望清单等你填写。");
+      releaseConfetti(35);
+    });
 
     const luluLines = [
       "生日快乐，别急着老",
@@ -1394,6 +1735,38 @@
       setTimeout(() => heart.remove(), 1400);
     }));
 
+    const mascotMessages = [
+      "今天你最大，蛋糕也听你的。",
+      "快乐快递已送达，请查收一个大大的拥抱。",
+      "愿你金榜题名，难题看到你先交白卷。",
+      "请把烦恼放进回收箱，今日不处理。",
+      "旅行地图已打开，下一站由你点。",
+      "生日愿望不用排队，寿星优先办理。"
+    ];
+    let mascotMessageIndex = 0;
+    const showMascotMessage = () => {
+      $("#mascot-message").textContent = mascotMessages[mascotMessageIndex % mascotMessages.length];
+      $("#mascot-message").classList.add("show");
+      mascotMessageIndex++;
+      const star = document.createElement("span");
+      star.className = "mascot-star";
+      star.textContent = ["✦", "♥", "✧"][mascotMessageIndex % 3];
+      star.style.left = `${25 + Math.random() * 50}%`;
+      star.style.top = `${38 + Math.random() * 32}%`;
+      $("#mascot-stars").append(star);
+      window.setTimeout(() => star.remove(), 800);
+    };
+    $("#mascot-character").addEventListener("click", showMascotMessage);
+    $("#mascot-message-next").addEventListener("click", showMascotMessage);
+    $("#mascot-spin").addEventListener("click", () => {
+      $("#mascot-character").animate(
+        [{ transform: "rotate(0) scale(1)" }, { transform: "rotate(360deg) scale(1.12)" }, { transform: "rotate(360deg) scale(1)" }],
+        { duration: 720, easing: "cubic-bezier(.2,.8,.2,1)" }
+      );
+      showMascotMessage();
+    });
+    $("#mascot-confetti").addEventListener("click", () => releaseConfetti(38));
+
     function releaseConfetti(count = 55) {
       const colors = ["#f5d58b", "#ff8e83", "#91d3d0", "#f7f1e7", "#c5a5d6"];
       for (let i = 0; i < count; i++) {
@@ -1421,7 +1794,7 @@
       { src: "assets/09b7f88e9dc3e3559b3fd7fcf47aba37.jpg", alt: "老婆送的第一件礼物：Kuromi 球衣", kicker: "FIRST GIFT FROM YOU", title: "她送的第一份礼物", description: "Kuromi、7 号，还有一件一直记得的小事。" },
       { src: "assets/15e0628da35e562f7b3c966715c981d5.jpg", alt: "第一次亲手做给女朋友的风琴本", kicker: "HANDMADE · NO. 02", title: "第一本风琴本", description: "手工经验值继续增加，收藏期限暂定永久。" },
       { src: "assets/fa16012e92cb160030ab85ff29877963.jpg", alt: "夜色海边的 kiss", kicker: "SEA KISS", title: "海边 kiss", description: "下一站还没定；下一次一起去海边，已经安排上了。" },
-      { src: "assets/11dde62d70ed769695526fe4b71dd771.jpg", alt: "AI 创意合成的童年图，并非真实合照", kicker: "A LITTLE TIME MACHINE · AI IMAGE", title: "如果小时候就认识", description: "错过的生日没法倒带，以后的生日我们一起过。" }
+      { src: "assets/childhood-doughnut-composite.jpg", alt: "用户提供的童年甜甜圈夹心创意照片", kicker: "A LITTLE TIME MACHINE · OUR CHILDHOOD", title: "如果小时候就认识", description: "以前错过的生日，以后都不会错过。" }
     ];
     const filmModal = $("#film-modal");
     const filmLayers = [$("#film-image-a"), $("#film-image-b")];
