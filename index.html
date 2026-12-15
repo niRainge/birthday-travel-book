@@ -668,6 +668,8 @@
     .couple-quiz-meta { display: flex; justify-content: space-between; gap: 12px; align-items: center; color: var(--sun); font-size: 10px; letter-spacing: .12em; }
     .couple-quiz-meta button { border: 1px solid #ffffff44; border-radius: 99px; padding: 7px 11px; background: transparent; color: var(--ink); font-size: 10px; cursor: pointer; }
     .couple-quiz-meta button[hidden] { display: none; }
+    .couple-quiz-track { height: 3px; margin-top: 16px; background: #ffffff20; overflow: hidden; }
+    .couple-quiz-track span { display: block; width: 5%; height: 100%; background: linear-gradient(90deg, var(--coral), var(--sun)); transition: width .3s ease; }
     .couple-quiz-card h3 { margin: 20px 0 7px; font: 500 clamp(22px, 5vw, 31px)/1.3 var(--serif); }
     .couple-quiz-hint { color: var(--muted); font-size: 11px; }
     .couple-quiz-answers { display: grid; gap: 9px; margin-top: 20px; }
@@ -677,13 +679,36 @@
       text-align: left; font-size: 12px; cursor: pointer; transition: .2s;
     }
     .couple-quiz-answers button::before { content: "✦"; color: var(--coral); }
-    .couple-quiz-answers button:hover:not(:disabled), .couple-quiz-answers button.chosen { border-color: var(--sun); background: #f5d58b12; transform: translateX(3px); }
-    .couple-quiz-answers button:disabled { cursor: default; }
+    .couple-quiz-answers button:hover, .couple-quiz-answers button.chosen { border-color: var(--sun); background: #f5d58b12; transform: translateX(3px); }
     .couple-quiz-feedback { min-height: 24px; margin: 14px 0; color: var(--pink); font: 14px/1.5 var(--serif); }
+    .couple-quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .couple-quiz-back[hidden] { display: none; }
     .couple-quiz-next[hidden], .couple-quiz-result[hidden] { display: none; }
     .couple-quiz-result { padding: 20px 16px; border: 1px dashed #f5d58b88; background: #f5d58b0d; text-align: center; }
     .couple-quiz-result strong { display: block; color: var(--sun); font: 500 24px var(--serif); }
     .couple-quiz-result p { margin: 8px 0 0; color: #dedbd2; font-size: 12px; }
+
+    .date-section { overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #c9898d26, transparent 60%), #172431; }
+    .date-machine {
+      max-width: 720px; margin-inline: auto; padding: clamp(18px, 5vw, 32px);
+      border: 1px solid #f5d58b66; border-radius: 24px; background: linear-gradient(140deg, #423341, #1a2c39);
+      box-shadow: inset 0 0 35px #ffffff08, 0 24px 60px #0004; text-align: center;
+    }
+    .date-machine-mark {
+      display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 15px;
+      border: 1px solid #f5d58b99; border-radius: 50%; background: #f5d58b15; color: var(--sun); font-size: 30px;
+      box-shadow: 0 0 0 8px #f5d58b0b;
+    }
+    .date-ticket {
+      position: relative; min-height: 180px; padding: 24px 20px; border: 1px dashed #8b6a61;
+      background: #f5ead5; color: #342b30; box-shadow: 0 10px 24px #0003;
+    }
+    .date-ticket small { color: #916967; font-size: 10px; letter-spacing: .16em; }
+    .date-ticket h3 { margin: 10px 0 8px; font: 500 clamp(22px, 5vw, 30px)/1.3 var(--serif); }
+    .date-ticket p { margin: 0 auto; max-width: 440px; font-size: 13px; line-height: 1.7; }
+    .date-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .date-controls button[hidden] { display: none; }
+    .date-remaining { margin: 14px 0 0; color: #d3d2cb; font-size: 11px; }
 
     .finale {
       min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 95px 0 110px;
@@ -911,7 +936,7 @@
           <blockquote>恋爱里重要的项目不少：<br>牵手、散步，和记得给手机<span>留够内存。</span></blockquote>
           <p class="microcopy">下面这些照片没有按上传顺序排。它们按“看了会笑一下”的顺序，重新坐好了。</p>
           <nav class="entry-pills" id="chapters" aria-label="网页目录">
-            <a href="#photo-film">回忆放映</a><a href="#craft">手作档案</a><a href="#sea">环球航线</a><a href="#gifts">刮刮乐</a><a href="#slot">祝福老虎机</a><a href="#mascots">动画彩蛋</a><a href="#couple-quiz">情侣问答</a>
+            <a href="#photo-film">回忆放映</a><a href="#craft">手作档案</a><a href="#sea">环球航线</a><a href="#gifts">刮刮乐</a><a href="#slot">祝福老虎机</a><a href="#mascots">动画彩蛋</a><a href="#couple-quiz">情侣问答</a><a href="#date-machine">约会扭蛋</a>
           </nav>
         </div>
       </div>
@@ -1259,23 +1284,51 @@
         <div class="section-head">
           <span class="eyebrow">CHAPTER 10 · TWO-PERSON RESEARCH</span>
           <h2>我俩默契研究所</h2>
-          <p class="section-intro">五道没有标准答案的小题。选最像你们的那个，看看这对快乐搭子会解锁什么称号。</p>
+          <p class="section-intro">20 道没有标准答案的小题，轮流回答或一起猜对方的选择。最后会按这次的答案颁发一个专属称号，不是考试，开心最重要。</p>
         </div>
         <div class="couple-quiz-card" id="couple-quiz-card">
           <div class="couple-quiz-meta">
-            <span id="couple-quiz-progress">第 1 题 / 5</span>
+            <span id="couple-quiz-progress">第 1 题 / 20</span>
             <button id="couple-quiz-restart" type="button" hidden>再玩一次 ↻</button>
           </div>
-          <h3 id="couple-quiz-question">周末突然空下来，你们最可能？</h3>
-          <p class="couple-quiz-hint">答案没有对错，选完还有专属吐槽。</p>
+          <div class="couple-quiz-track" aria-hidden="true"><span id="couple-quiz-bar"></span></div>
+          <h3 id="couple-quiz-question" tabindex="-1">周末突然空下来，你们最可能？</h3>
+          <p class="couple-quiz-hint" id="couple-quiz-hint">答案没有对错，也可以回到上一题改答案。</p>
           <div class="couple-quiz-answers" id="couple-quiz-answers"></div>
           <p class="couple-quiz-feedback" id="couple-quiz-feedback" aria-live="polite"></p>
-          <button class="button couple-quiz-next" id="couple-quiz-next" type="button" hidden>下一题 →</button>
-          <div class="couple-quiz-result" id="couple-quiz-result" aria-live="polite" hidden>
+          <div class="couple-quiz-actions">
+            <button class="button-secondary couple-quiz-back" id="couple-quiz-back" type="button" hidden>← 上一题</button>
+            <button class="button couple-quiz-next" id="couple-quiz-next" type="button" hidden>下一题 →</button>
+          </div>
+          <div class="couple-quiz-result" id="couple-quiz-result" tabindex="-1" aria-live="polite" hidden>
             <span class="eyebrow">YOUR OFFICIAL COUPLE TITLE</span>
             <strong id="couple-quiz-title"></strong>
             <p id="couple-quiz-description"></p>
+            <p><a class="text-link" href="#date-machine">拿着称号去抽一张约会签 ↗</a></p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="date-section" id="date-machine">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 11 · LITTLE DATES FOR TWO</span>
+          <h2>双人约会扭蛋机</h2>
+          <p class="section-intro">不知道下一次约会做什么？抽一张任务签，把普通一天变成两个人的小小纪念日。不方便就换一张，开心比完成任务更重要。</p>
+        </div>
+        <div class="date-machine">
+          <div class="date-machine-mark" aria-hidden="true">✦</div>
+          <div class="date-ticket" aria-live="polite">
+            <small id="date-ticket-kind">YOUR NEXT LITTLE ADVENTURE</small>
+            <h3 id="date-ticket-title">今天的浪漫，由你们抽签决定</h3>
+            <p id="date-ticket-copy">这里装着 12 张约会、聊天和搞怪任务签。准备好就按下按钮，看看今天的幸运提议。</p>
+          </div>
+          <div class="date-controls">
+            <button class="button" id="date-draw" type="button">✦ 抽一张约会签</button>
+            <button class="button-secondary" id="date-reset" type="button" hidden>重新装满扭蛋机 ↻</button>
+          </div>
+          <p class="date-remaining" id="date-remaining" role="status">12 张任务签待抽取 · 不会重复，抽完可以重新开始</p>
         </div>
       </div>
     </section>
@@ -1799,38 +1852,179 @@
           { text: "塞一份小礼物，再假装不经意", style: "silly", response: "惊喜执行力满分，演技还可以继续练习。" },
           { text: "说走就走，去一个一直想去的地方", style: "adventure", response: "把“有空一起去”改成“我们现在出发”吧。" }
         ]
+      },
+      {
+        question: "如果今晚只能选一种约会氛围？",
+        answers: [
+          { text: "一起散步，分享今天的小事", style: "cozy", response: "路灯、晚风和认真听你说话的人，都刚刚好。" },
+          { text: "找一家从没去过的小店", style: "adventure", response: "探店成功与否另说，和你一起踩点一定有趣。" },
+          { text: "在家办一场离谱的双人演唱会", style: "silly", response: "门票免费，跑调免责，观众不得中途退场。" }
+        ]
+      },
+      {
+        question: "翻到一张以前的合照，你最想说？",
+        answers: [
+          { text: "那天的你真的很好看", style: "cozy", response: "顺便声明：今天也一样好看。" },
+          { text: "以后再去一次，把新照片拍在旁边", style: "adventure", response: "回忆不只用来收藏，还可以继续续集。" },
+          { text: "是谁拍照的时候偷偷做鬼脸？", style: "silly", response: "经调查，嫌疑人和举报人都有重大嫌疑。" }
+        ]
+      },
+      {
+        question: "给你们的关系起个电影名，会是？",
+        answers: [
+          { text: "《把日子慢慢过成喜欢的样子》", style: "cozy", response: "一部没有大反派、只有认真生活的温柔长片。" },
+          { text: "《下一站，和你一起》", style: "adventure", response: "取景地不断更新，搭档永远保留同一位。" },
+          { text: "《两个显眼包的秘密任务》", style: "silly", response: "秘密程度存疑，但快乐指数非常公开。" }
+        ]
+      },
+      {
+        question: "对方有点累的时候，你最想怎么陪？",
+        answers: [
+          { text: "问问需要什么，安静陪在旁边", style: "cozy", response: "不用急着解决一切，愿意听就已经很珍贵。" },
+          { text: "约好等有空再去透透气", style: "adventure", response: "先休息，等准备好了再出发也不迟。" },
+          { text: "先讲个小笑话，再问要不要抱抱", style: "silly", response: "抱抱需要对方同意，笑话质量则需要长期改进。" }
+        ]
+      },
+      {
+        question: "如果拥有一张任意门，最想一起去？",
+        answers: [
+          { text: "一个安静的海边，看日落到天黑", style: "cozy", response: "夕阳负责浪漫，你们负责把海风吹进回忆里。" },
+          { text: "挪威看极光，顺便把地图点亮", style: "adventure", response: "北极圈的温度可能很低，期待值已经拉满。" },
+          { text: "回到第一次拍大头贴的那一天", style: "silly", response: "友情提醒：记得给以前的自己留个漂亮表情。" }
+        ]
+      },
+      {
+        question: "生日蛋糕上写什么最像你们？",
+        answers: [
+          { text: "愿你每天都被好好爱着", style: "cozy", response: "字可能有点多，但认真绝不打折。" },
+          { text: "下一站：更多海和更多生日", style: "adventure", response: "先吃蛋糕，再慢慢完成这份超长旅行清单。" },
+          { text: "寿星最大，奶油归寿星", style: "silly", response: "其他人可以拥有盘子，但请勿觊觎奶油。" }
+        ]
+      },
+      {
+        question: "两个人拍照时，最常发生什么？",
+        answers: [
+          { text: "认真找光线，拍一张喜欢的", style: "cozy", response: "认真对待每一张合照，也认真对待照片里的人。" },
+          { text: "一路走一路拍，背景总有新风景", style: "adventure", response: "照片地图正在扩张，摄影师的手机内存正在告急。" },
+          { text: "一人做鬼脸，另一人笑到模糊", style: "silly", response: "不够清晰没关系，快乐浓度已经溢出了。" }
+        ]
+      },
+      {
+        question: "一起去超市，只能额外买一样？",
+        answers: [
+          { text: "对方喜欢的零食，悄悄放进购物车", style: "cozy", response: "购物小票里，藏着一条被记住的喜好。" },
+          { text: "没尝过的新口味，一起试试", style: "adventure", response: "味道未知，开盲盒的仪式感已经到位。" },
+          { text: "买最大的布丁，比赛谁先吃到最后一口", style: "silly", response: "友谊第一，布丁也第一；建议提前约定分配方案。" }
+        ]
+      },
+      {
+        question: "如果今天有一次交换身份的机会？",
+        answers: [
+          { text: "体验对方的一天，看看有哪些辛苦", style: "cozy", response: "互相理解这件事，永远值得认真练习。" },
+          { text: "替对方完成一件一直想试的小事", style: "adventure", response: "新体验已解锁，回来记得交换游记。" },
+          { text: "模仿对方说话，但不许笑场", style: "silly", response: "难度：非常高。建议先准备好笑场补救方案。" }
+        ]
+      },
+      {
+        question: "一段旅行里，想留下什么小纪念？",
+        answers: [
+          { text: "一张写下当天心情的明信片", style: "cozy", response: "等过几年再读，普通的一天也会闪闪发亮。" },
+          { text: "一份打过勾的下一站清单", style: "adventure", response: "地图上的小点点，是一起走过的证据。" },
+          { text: "两人最丑但笑得最开心的合照", style: "silly", response: "这张照片禁止删除，建议列入传家宝候选。" }
+        ]
+      },
+      {
+        question: "晚饭后，最舒服的双人小仪式是？",
+        answers: [
+          { text: "牵手散一会儿步", style: "cozy", response: "不用特别目的地，走在一起就是目的。" },
+          { text: "去探索附近一条没走过的路", style: "adventure", response: "在回家半径里，也能发现新世界。" },
+          { text: "各出一道脑筋急转弯互相考", style: "silly", response: "友情提示：答案太冷时可以申请换题。" }
+        ]
+      },
+      {
+        question: "收到对方一封手写信，你会？",
+        answers: [
+          { text: "慢慢读完，好好收起来", style: "cozy", response: "有些字适合反复读，就像有些人值得一直喜欢。" },
+          { text: "回信，再约一个交换信件的日子", style: "adventure", response: "双向邮局开张，邮费由拥抱和笑容支付。" },
+          { text: "先检查有没有附赠奶茶兑换券", style: "silly", response: "浪漫和奶茶并不冲突，可以一起安排。" }
+        ]
+      },
+      {
+        question: "两人意见不一样的时候，想怎么做？",
+        answers: [
+          { text: "先听对方说完，再一起商量", style: "cozy", response: "站在同一边解决问题，比争谁赢更重要。" },
+          { text: "先各自冷静，约好再讨论", style: "adventure", response: "留一点呼吸的空间，回来继续好好说。" },
+          { text: "先暂停争论，喝口水再认真聊", style: "silly", response: "补水不能解决所有问题，但可以给对话一个温柔的开始。" }
+        ]
+      },
+      {
+        question: "如果明天是你们的专属节日？",
+        answers: [
+          { text: "给彼此说一句最近没来得及说的感谢", style: "cozy", response: "小小一句谢谢，是普通日子的特别加料。" },
+          { text: "一起完成一件从没试过的事", style: "adventure", response: "节日传统从今天开始创造，第一条规则是一起开心。" },
+          { text: "颁奖：最佳摸鱼搭子与最佳零食保管员", style: "silly", response: "获奖感言请控制在吃饭之前，奖杯可以用杯子代替。" }
+        ]
+      },
+      {
+        question: "给未来的你们留一句话？",
+        answers: [
+          { text: "忙碌的时候，也别忘记好好照顾彼此", style: "cozy", response: "温柔不是大场面，而是一次次记得关心。" },
+          { text: "想看的海，记得一片一片去看", style: "adventure", response: "愿望清单不用赶，慢慢打卡也很浪漫。" },
+          { text: "希望你们还会为同一个笑话笑半天", style: "silly", response: "如果还会，说明快乐搭子证书可以继续续期。" }
+        ]
       }
     ];
     let coupleQuizIndex = 0;
-    const coupleQuizStyles = { cozy: 0, adventure: 0, silly: 0 };
+    let coupleQuizSelections = [];
     function renderCoupleQuiz() {
       const question = coupleQuizQuestions[coupleQuizIndex];
+      const selectedIndex = coupleQuizSelections[coupleQuizIndex];
       $("#couple-quiz-progress").textContent = `第 ${coupleQuizIndex + 1} 题 / ${coupleQuizQuestions.length}`;
+      $("#couple-quiz-bar").style.width = `${(coupleQuizIndex / coupleQuizQuestions.length) * 100}%`;
       $("#couple-quiz-question").textContent = question.question;
-      $("#couple-quiz-feedback").textContent = "";
-      $("#couple-quiz-next").hidden = true;
+      $("#couple-quiz-question").hidden = false;
+      $("#couple-quiz-hint").hidden = false;
+      $("#couple-quiz-feedback").textContent = selectedIndex === undefined ? "" : question.answers[selectedIndex].response;
+      $("#couple-quiz-next").hidden = selectedIndex === undefined;
+      $("#couple-quiz-back").hidden = coupleQuizIndex === 0;
       $("#couple-quiz-next").textContent = coupleQuizIndex === coupleQuizQuestions.length - 1 ? "查看默契报告 ✦" : "下一题 →";
       $("#couple-quiz-result").hidden = true;
-      $("#couple-quiz-answers").replaceChildren(...question.answers.map(answer => {
+      $("#couple-quiz-answers").replaceChildren(...question.answers.map((answer, answerIndex) => {
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = answer.text;
+        button.classList.toggle("chosen", answerIndex === selectedIndex);
+        button.setAttribute("aria-pressed", String(answerIndex === selectedIndex));
         button.addEventListener("click", () => {
-          $$("#couple-quiz-answers button").forEach(option => { option.disabled = true; });
-          button.classList.add("chosen");
-          coupleQuizStyles[answer.style]++;
+          coupleQuizSelections[coupleQuizIndex] = answerIndex;
+          $$("#couple-quiz-answers button").forEach((option, index) => {
+            option.classList.toggle("chosen", index === answerIndex);
+            option.setAttribute("aria-pressed", String(index === answerIndex));
+          });
           $("#couple-quiz-feedback").textContent = answer.response;
           $("#couple-quiz-next").hidden = false;
-        }, { once: true });
+        });
         return button;
       }));
     }
+    $("#couple-quiz-back").addEventListener("click", () => {
+      if (coupleQuizIndex > 0) {
+        coupleQuizIndex--;
+        renderCoupleQuiz();
+        $("#couple-quiz-question").focus();
+      }
+    });
     $("#couple-quiz-next").addEventListener("click", () => {
       if (coupleQuizIndex < coupleQuizQuestions.length - 1) {
         coupleQuizIndex++;
         renderCoupleQuiz();
+        $("#couple-quiz-question").focus();
         return;
       }
+      const coupleQuizStyles = { cozy: 0, adventure: 0, silly: 0 };
+      coupleQuizSelections.forEach((selection, index) => {
+        coupleQuizStyles[coupleQuizQuestions[index].answers[selection].style]++;
+      });
       const leadingStyle = Object.keys(coupleQuizStyles).reduce((winner, style) => (
         coupleQuizStyles[style] > coupleQuizStyles[winner] ? style : winner
       ), "cozy");
@@ -1843,18 +2037,64 @@
       $("#couple-quiz-description").textContent = coupleTitles[leadingStyle][1];
       $("#couple-quiz-answers").replaceChildren();
       $("#couple-quiz-feedback").textContent = "";
+      $("#couple-quiz-question").hidden = true;
+      $("#couple-quiz-hint").hidden = true;
+      $("#couple-quiz-back").hidden = true;
       $("#couple-quiz-next").hidden = true;
       $("#couple-quiz-result").hidden = false;
       $("#couple-quiz-restart").hidden = false;
+      $("#couple-quiz-bar").style.width = "100%";
       $("#couple-quiz-progress").textContent = "默契报告已生成 ✦";
+      $("#couple-quiz-result").focus();
     });
     $("#couple-quiz-restart").addEventListener("click", () => {
       coupleQuizIndex = 0;
-      Object.keys(coupleQuizStyles).forEach(style => { coupleQuizStyles[style] = 0; });
+      coupleQuizSelections = [];
       $("#couple-quiz-restart").hidden = true;
       renderCoupleQuiz();
+      $("#couple-quiz-question").focus();
     });
     renderCoupleQuiz();
+
+    const dateTickets = [
+      { kind: "散步约会 · LITTLE WALK", title: "把日落当成约会地点", copy: "找个方便的小路一起散步，各自拍下今天最喜欢的一束光，再交换看看为什么选它。" },
+      { kind: "回忆放映 · MEMORY", title: "合照里的隐藏故事", copy: "各选一张合照，轮流讲讲当时没说出口的小心情。对方可以追问一个温柔的问题。" },
+      { kind: "双人厨房 · FOOD", title: "一起做一份简单小食", copy: "选一道两人都想吃、也方便准备的小食。一个主厨，一个负责摆盘和夸奖，做得好不好看都算胜利。" },
+      { kind: "快乐档案 · PHOTO", title: "一张认真，一张搞怪", copy: "拍两张双人照：一张好好笑，一张尽情做鬼脸。把它们命名为今天的限定双封面。" },
+      { kind: "浪漫邮局 · LETTER", title: "交换三句小纸条", copy: "各写下一个感谢、一个喜欢的小细节、一个想一起完成的愿望。准备好了再交换读给对方听。" },
+      { kind: "零食盲盒 · SNACK", title: "为对方挑一份小零食", copy: "在预算和方便的范围内，偷偷给对方挑一份小零食。揭晓时说说为什么觉得对方会喜欢。" },
+      { kind: "旅行预演 · TRAVEL", title: "画一张想去的海", copy: "各自画下心里想和对方去的海，不需要画得像。最后交换作品，给这片海起一个只有你们懂的名字。" },
+      { kind: "居家影院 · MOVIE", title: "十分钟片单交换", copy: "各推荐一首歌或一段喜欢的视频，轮流分享为什么喜欢。选个两人都舒服的时间慢慢看。" },
+      { kind: "双人电台 · TALK", title: "采访我的最喜欢的人", copy: "轮流问对方：最近什么事让你开心？有什么想被我多理解一点？只听不抢答，不想回答可以跳过。" },
+      { kind: "手作实验 · DIY", title: "给彼此设计旅行印章", copy: "拿纸笔画一枚代表你们的旅行印章，图案可以是海、戒指、甜甜圈或任何只有你们懂的符号。" },
+      { kind: "幽默挑战 · FUN", title: "一分钟专属颁奖礼", copy: "轮流给对方颁一个真诚又好笑的小奖，比如最佳散步搭子；再用一分钟发表获奖感言。" },
+      { kind: "未来小约定 · FUTURE", title: "约好一个可以期待的小事", copy: "一起挑一件近期能做到的小事：散步、看电影或打个电话。时间由两个人商量，不赶进度。" }
+    ];
+    let remainingDateTickets = [...dateTickets];
+    $("#date-draw").addEventListener("click", () => {
+      const index = Math.floor(Math.random() * remainingDateTickets.length);
+      const ticket = remainingDateTickets.splice(index, 1)[0];
+      $("#date-ticket-kind").textContent = ticket.kind;
+      $("#date-ticket-title").textContent = ticket.title;
+      $("#date-ticket-copy").textContent = ticket.copy;
+      $("#date-draw").textContent = "✦ 再抽一张";
+      $("#date-remaining").textContent = remainingDateTickets.length
+        ? `还剩 ${remainingDateTickets.length} 张任务签 · 这一轮不会重复`
+        : "12 张任务签都拆开啦，可以重新装满扭蛋机。";
+      $("#date-draw").hidden = remainingDateTickets.length === 0;
+      $("#date-reset").hidden = remainingDateTickets.length !== 0;
+    });
+    $("#date-reset").addEventListener("click", () => {
+      remainingDateTickets = [...dateTickets];
+      $("#date-ticket-kind").textContent = "YOUR NEXT LITTLE ADVENTURE";
+      $("#date-ticket-title").textContent = "今天的浪漫，由你们抽签决定";
+      $("#date-ticket-copy").textContent = "这里装着 12 张约会、聊天和搞怪任务签。准备好就按下按钮，看看今天的幸运提议。";
+      $("#date-remaining").textContent = "12 张任务签待抽取 · 不会重复，抽完可以重新开始";
+      $("#date-draw").textContent = "✦ 抽一张约会签";
+      $("#date-draw").hidden = false;
+      $("#date-reset").hidden = true;
+      $("#date-draw").focus();
+    });
 
     const rainModal = $("#rain-modal");
     $("#quiz-reopen").addEventListener("click", openGiftQuiz);
