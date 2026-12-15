@@ -128,15 +128,25 @@
       box-shadow: 0 24px 70px #0004; transform: rotate(-.5deg);
     }
     .memory-frame { position: relative; height: clamp(320px, 67vw, 600px); overflow: hidden; background: #192936; }
-    .memory-frame img { width: 100%; height: 100%; object-fit: cover; transition: opacity .45s, transform .7s; }
-    .memory-frame.changing img { opacity: .15; transform: scale(1.035); }
+    .memory-frame .memory-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .85s ease, transform 1.15s cubic-bezier(.2,.7,.2,1), filter .7s ease; }
+    .memory-frame .memory-slide-active { opacity: 1; transform: scale(1); filter: blur(0); }
+    .memory-frame .memory-slide-next { opacity: 0; transform: scale(1.075); filter: blur(5px); }
+    .memory-frame.transitioning .memory-slide-active { opacity: 0; transform: scale(.97); filter: blur(3px); }
+    .memory-frame.transitioning .memory-slide-next { opacity: 1; transform: scale(1); filter: blur(0); }
+    .memory-frame::before {
+      content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; opacity: 0;
+      background: linear-gradient(115deg, transparent 20%, #fff8df55 49%, transparent 76%);
+      transform: translateX(-100%);
+    }
+    .memory-frame.transitioning::before { opacity: 1; animation: memory-shutter .85s ease both; }
+    @keyframes memory-shutter { to { transform: translateX(100%); opacity: .15; } }
     .memory-caption {
-      position: absolute; inset: auto 0 0; padding: 65px 22px 19px;
+      position: absolute; z-index: 3; inset: auto 0 0; padding: 65px 22px 19px;
       background: linear-gradient(transparent, #08131be8); transition: opacity .3s, transform .3s;
     }
     .memory-caption h3 { margin: 4px 0; font: 500 clamp(20px, 5vw, 30px) var(--serif); }
     .memory-caption p { margin: 0; color: #e6e5df; font-size: 12px; }
-    .memory-frame.changing .memory-caption { opacity: 0; transform: translateY(8px); }
+    .memory-frame.transitioning .memory-caption { opacity: 0; transform: translateY(8px); }
     .memory-counter { color: var(--sun); font-size: 10px; letter-spacing: .14em; }
     .memory-controls { display: flex; align-items: center; gap: 10px; padding: 12px 3px 1px; }
     .memory-controls button {
@@ -465,7 +475,7 @@
       border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer;
     }
     .lulu-panel {
-      position: relative; min-height: 220px; margin-top: 28px; padding: 18px;
+      position: relative; min-height: 340px; margin-top: 28px; padding: 18px;
       border: 1px solid #ffffff18; background: radial-gradient(circle at 22% 75%, #91d3d022, transparent 28%), #172633;
       overflow: hidden;
     }
@@ -479,22 +489,36 @@
     }
     .lulu-button svg { width: 100%; height: 100%; padding: 8px; overflow: visible; }
     .lulu-button:active { transform: scale(.94); }
-    .bubble-field { position: absolute; left: 105px; right: 10px; top: 58px; bottom: 10px; }
-    .talk-bubble {
-      position: absolute; width: 82px; min-height: 58px; border: 1px solid #d7ece8;
-      border-radius: 50% 50% 48% 48%; background: #eaf6f1; color: #26353c;
-      display: grid; place-items: center; padding: 7px; font-size: 8px; line-height: 1.35;
-      text-align: center; cursor: pointer; opacity: 0;
-      animation: bubble-rise 2.8s cubic-bezier(.2,.7,.2,1) both, bubble-wobble 1.2s ease-in-out infinite;
+    .bubble-field {
+      position: absolute; z-index: 1; left: 205px; right: 10px; top: 58px; bottom: 10px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: 9px;
     }
+    .talk-bubble {
+      position: relative; width: 100%; min-width: 0; min-height: 102px; border: 1px solid #d7ece8;
+      border-radius: 20px; background: #eaf6f1; color: #26353c;
+      display: grid; grid-template-rows: 1fr auto auto; justify-items: center; gap: 3px;
+      padding: 7px; line-height: 1.25; text-align: center; cursor: pointer; opacity: 0;
+      box-shadow: 0 6px 20px #0003;
+      animation: bubble-rise .75s cubic-bezier(.2,.7,.2,1) both, bubble-wobble 1.8s ease-in-out infinite;
+    }
+    .talk-bubble::after { content: ""; position: absolute; left: 17px; bottom: -6px; width: 11px; height: 11px; background: #eaf6f1; border-right: 1px solid #d7ece8; border-bottom: 1px solid #d7ece8; transform: rotate(45deg); }
+    .talk-bubble img { width: 100%; height: 52px; border-radius: 12px; object-fit: cover; }
+    .talk-bubble strong { font: 600 9px/1.2 var(--serif); }
+    .talk-bubble small { display: -webkit-box; overflow: hidden; color: #53636b; font-size: 7px; line-height: 1.25; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     .talk-bubble.collected { animation: bubble-pop .35s ease forwards; pointer-events: none; }
     @keyframes bubble-rise {
-      0% { opacity: 0; transform: translateY(62px) scale(.2); }
+      0% { opacity: 0; transform: translateY(30px) scale(.72); }
       18% { opacity: 1; }
-      100% { opacity: 1; transform: translateY(-32px) scale(1); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes bubble-wobble { 50% { margin-left: 5px; } }
+    @keyframes bubble-wobble { 50% { margin-top: -3px; } }
     @keyframes bubble-pop { to { opacity: 0; transform: scale(1.7); filter: blur(3px); } }
+    .bubble-illustration {
+      position: absolute; z-index: 0; left: -10px; bottom: -90px; width: 300px; max-width: 37%;
+      opacity: .5; pointer-events: none; mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    }
+    .lulu-panel > h3, .lulu-panel > p { position: relative; z-index: 1; }
+    .lulu-panel > .bubble-field, .lulu-panel > .lulu-button, .lulu-panel > .bubble-cake { z-index: 1; }
     .bubble-cake {
       position: absolute; right: 10px; bottom: 8px; opacity: 0; transform: scale(.6);
       font-size: 38px; transition: .55s cubic-bezier(.2,.8,.2,1);
@@ -632,6 +656,34 @@
     .sticker-message { text-align: center; min-height: 24px; color: var(--pink); font-size: 11px; margin-top: 12px; }
     .kiss-heart { position: fixed; z-index: 21; pointer-events: none; font-size: 22px; animation: floatup 1.3s ease-out forwards; }
     @keyframes floatup { to { transform: translateY(-90px) scale(1.5); opacity: 0; } }
+    .mascot-character svg { transition: transform .18s cubic-bezier(.2,.8,.2,1); transform-origin: 50% 68%; }
+    .mascot-character.squishing svg { transform: scaleX(.78) scaleY(1.14) rotate(-3deg); }
+
+    .couple-quiz-section { background: linear-gradient(180deg, #172431, #202b39 50%, #172431); }
+    .couple-quiz-card {
+      max-width: 720px; margin-inline: auto; padding: clamp(18px, 5vw, 32px);
+      border: 1px solid #f5d58b55; background: radial-gradient(ellipse at 90% 0, #ff8e8315, transparent 45%), #101a26;
+      box-shadow: 0 22px 60px #0003;
+    }
+    .couple-quiz-meta { display: flex; justify-content: space-between; gap: 12px; align-items: center; color: var(--sun); font-size: 10px; letter-spacing: .12em; }
+    .couple-quiz-meta button { border: 1px solid #ffffff44; border-radius: 99px; padding: 7px 11px; background: transparent; color: var(--ink); font-size: 10px; cursor: pointer; }
+    .couple-quiz-meta button[hidden] { display: none; }
+    .couple-quiz-card h3 { margin: 20px 0 7px; font: 500 clamp(22px, 5vw, 31px)/1.3 var(--serif); }
+    .couple-quiz-hint { color: var(--muted); font-size: 11px; }
+    .couple-quiz-answers { display: grid; gap: 9px; margin-top: 20px; }
+    .couple-quiz-answers button {
+      display: flex; align-items: center; gap: 11px; width: 100%; padding: 13px;
+      border: 1px solid #ffffff24; border-radius: 12px; background: #ffffff08; color: var(--ink);
+      text-align: left; font-size: 12px; cursor: pointer; transition: .2s;
+    }
+    .couple-quiz-answers button::before { content: "✦"; color: var(--coral); }
+    .couple-quiz-answers button:hover:not(:disabled), .couple-quiz-answers button.chosen { border-color: var(--sun); background: #f5d58b12; transform: translateX(3px); }
+    .couple-quiz-answers button:disabled { cursor: default; }
+    .couple-quiz-feedback { min-height: 24px; margin: 14px 0; color: var(--pink); font: 14px/1.5 var(--serif); }
+    .couple-quiz-next[hidden], .couple-quiz-result[hidden] { display: none; }
+    .couple-quiz-result { padding: 20px 16px; border: 1px dashed #f5d58b88; background: #f5d58b0d; text-align: center; }
+    .couple-quiz-result strong { display: block; color: var(--sun); font: 500 24px var(--serif); }
+    .couple-quiz-result p { margin: 8px 0 0; color: #dedbd2; font-size: 12px; }
 
     .finale {
       min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 95px 0 110px;
@@ -782,6 +834,11 @@
       .note strong { font-size: 11px; }
       .note .tear { font-size: 8px; }
       .sticker { width: 58px; height: 58px; }
+      .lulu-panel { min-height: 510px; }
+      .bubble-field { left: 105px; right: 10px; top: 102px; bottom: 94px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 8px; }
+      .talk-bubble { min-height: 96px; padding: 6px; }
+      .talk-bubble img { height: 43px; }
+      .bubble-illustration { left: auto; right: -34px; bottom: -72px; max-width: 65%; }
     }
     @media (max-width: 370px) {
       .photo-card, .photo-card:nth-child(n) { grid-column: span 6; height: 190px; }
@@ -854,7 +911,7 @@
           <blockquote>恋爱里重要的项目不少：<br>牵手、散步，和记得给手机<span>留够内存。</span></blockquote>
           <p class="microcopy">下面这些照片没有按上传顺序排。它们按“看了会笑一下”的顺序，重新坐好了。</p>
           <nav class="entry-pills" id="chapters" aria-label="网页目录">
-            <a href="#photo-film">回忆放映</a><a href="#craft">手作档案</a><a href="#sea">环球航线</a><a href="#gifts">刮刮乐</a><a href="#slot">祝福老虎机</a><a href="#mascots">动画彩蛋</a>
+            <a href="#photo-film">回忆放映</a><a href="#craft">手作档案</a><a href="#sea">环球航线</a><a href="#gifts">刮刮乐</a><a href="#slot">祝福老虎机</a><a href="#mascots">动画彩蛋</a><a href="#couple-quiz">情侣问答</a>
           </nav>
         </div>
       </div>
@@ -908,8 +965,9 @@
           <p class="section-intro">不把合照堆成墙了。像翻一格格小电影那样，点一下换场景：主角一直是你，摄影师努力不挡镜头。</p>
         </div>
         <div class="memory-reel">
-          <div class="memory-frame" id="memory-frame">
-            <img id="memory-slide-image" src="assets/7b397c3fa26bbc121cbe0f4dc1170447.jpg" alt="世界第一美人的个人照片" loading="lazy">
+          <div class="memory-frame" id="memory-frame" role="group" tabindex="0" aria-label="回忆相册，使用左右方向键或滑动切换照片" aria-live="polite">
+            <img class="memory-slide memory-slide-active" id="memory-slide-image" src="assets/7b397c3fa26bbc121cbe0f4dc1170447.jpg" alt="女朋友的近距离美照" loading="eager">
+            <img class="memory-slide memory-slide-next" id="memory-slide-next" alt="" aria-hidden="true">
             <div class="memory-caption">
               <span class="memory-counter" id="memory-counter">01 / 09</span>
               <h3 id="memory-title">世界第一美人</h3>
@@ -923,7 +981,7 @@
             <div class="memory-dots" id="memory-dots" aria-label="选择回忆片段"></div>
           </div>
         </div>
-        <p class="gallery-foot">照片转场：建议打开声音，但没有声音也能看懂。回忆由你们主演，吐槽仅供男朋友自娱。</p>
+        <p class="gallery-foot">照片转场会慢慢交叠、推近再显影；想安静看也没问题。回忆由你们主演，吐槽仅供男朋友自娱。</p>
       </div>
     </section>
 
@@ -1116,12 +1174,12 @@
         <div class="section-head">
           <span class="eyebrow">CHAPTER 08 · MASCOT POST OFFICE</span>
           <h2>黄色团子快递站</h2>
-          <p class="section-intro">先让原创小团子噜噜来值班。点它收一条俏皮语音泡泡；转转旁边的小按钮，还有不同动画彩蛋。</p>
+          <p class="section-intro">先让原创小团子噜噜来值班。点它收一条俏皮留言；再捏捏小脸、转一圈，看看今天能触发什么彩蛋。</p>
         </div>
         <div class="mascot-stage">
           <div class="mascot-message" id="mascot-message" role="status">团子噜噜已上线：今日职责是负责可爱，顺便监督蛋糕。</div>
           <div class="mascot-stars" id="mascot-stars" aria-hidden="true"></div>
-          <button class="mascot-character" id="mascot-character" aria-label="点击黄色团子，收一条生日留言">
+          <button class="mascot-character" id="mascot-character" aria-label="捏捏黄色团子噜噜的脸，收一条生日留言">
             <svg viewBox="0 0 160 180" role="img" aria-label="原创黄色圆滚滚小团子">
               <path d="M47 48C31 13 54 4 69 44M92 43c9-38 39-35 31 9" fill="#ffd95e" stroke="#674b4a" stroke-width="5" stroke-linecap="round"/>
               <path d="M35 83c0-32 19-51 46-51 29 0 47 20 47 52v30c0 25-18 40-48 40s-48-15-48-40z" fill="#ffdc67" stroke="#674b4a" stroke-width="5"/>
@@ -1150,8 +1208,9 @@
           <p class="section-intro">每张纸条是一句小小的认真。点开后把它收进蛋糕；全部收齐，生日彩蛋就会出现。</p>
         </div>
         <div class="lulu-panel" id="lulu-panel">
-          <h3>噜噜的气泡祝福机</h3>
-          <p>点一下噜噜，气泡把俏皮话吐出来；点开每个气泡，就会多出一块蛋糕。</p>
+          <img class="bubble-illustration" src="assets/memory-bubble-illustration.png" alt="" aria-hidden="true" loading="lazy">
+          <h3>噜噜的回忆泡泡站</h3>
+          <p>点噜噜吐出六颗回忆泡泡，再戳开照片：每颗泡泡里都藏着一次约会和一句悄悄话。</p>
           <button class="lulu-button" id="lulu-button" aria-label="让黄色团子噜噜吐泡泡">
             <svg viewBox="0 0 120 120" aria-hidden="true">
               <path d="M37 37C27 7 47 4 55 35M70 35C75 5 98 11 84 41" fill="#ffdc67" stroke="#674b4a" stroke-width="4" stroke-linecap="round"/>
@@ -1192,6 +1251,32 @@
           </button>
         </div>
         <p class="sticker-message" id="sticker-message" aria-live="polite">角色贴纸是小彩蛋，照片才是主角。</p>
+      </div>
+    </section>
+
+    <section class="couple-quiz-section" id="couple-quiz">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">CHAPTER 10 · TWO-PERSON RESEARCH</span>
+          <h2>我俩默契研究所</h2>
+          <p class="section-intro">五道没有标准答案的小题。选最像你们的那个，看看这对快乐搭子会解锁什么称号。</p>
+        </div>
+        <div class="couple-quiz-card" id="couple-quiz-card">
+          <div class="couple-quiz-meta">
+            <span id="couple-quiz-progress">第 1 题 / 5</span>
+            <button id="couple-quiz-restart" type="button" hidden>再玩一次 ↻</button>
+          </div>
+          <h3 id="couple-quiz-question">周末突然空下来，你们最可能？</h3>
+          <p class="couple-quiz-hint">答案没有对错，选完还有专属吐槽。</p>
+          <div class="couple-quiz-answers" id="couple-quiz-answers"></div>
+          <p class="couple-quiz-feedback" id="couple-quiz-feedback" aria-live="polite"></p>
+          <button class="button couple-quiz-next" id="couple-quiz-next" type="button" hidden>下一题 →</button>
+          <div class="couple-quiz-result" id="couple-quiz-result" aria-live="polite" hidden>
+            <span class="eyebrow">YOUR OFFICIAL COUPLE TITLE</span>
+            <strong id="couple-quiz-title"></strong>
+            <p id="couple-quiz-description"></p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1354,15 +1439,22 @@
     ];
     let activeMemoryScene = 0;
     let memoryTimer = null;
+    let memoryTransitionTimer = null;
+    let memoryTransitionId = 0;
     function showMemory(index) {
+      window.clearTimeout(memoryTransitionTimer);
+      const transitionId = ++memoryTransitionId;
       activeMemoryScene = (index + memoryScenes.length) % memoryScenes.length;
       const scene = memoryScenes[activeMemoryScene];
       const frame = $("#memory-frame");
-      frame.classList.add("changing");
-      window.setTimeout(() => {
-        const image = $("#memory-slide-image");
-        image.src = scene.src;
-        image.alt = scene.alt;
+      const activeImage = $(".memory-slide-active", frame);
+      const nextImage = $("#memory-slide-next");
+      const beginTransition = () => {
+        if (transitionId !== memoryTransitionId) return;
+        nextImage.alt = scene.alt;
+        nextImage.removeAttribute("aria-hidden");
+        activeImage.setAttribute("aria-hidden", "true");
+        frame.classList.add("transitioning");
         $("#memory-title").textContent = scene.title;
         $("#memory-description").textContent = scene.description;
         $("#memory-counter").textContent = `${String(activeMemoryScene + 1).padStart(2, "0")} / ${String(memoryScenes.length).padStart(2, "0")}`;
@@ -1370,8 +1462,28 @@
           dot.classList.toggle("active", dotIndex === activeMemoryScene);
           dot.setAttribute("aria-current", dotIndex === activeMemoryScene ? "true" : "false");
         });
-        frame.classList.remove("changing");
-      }, 180);
+        memoryTransitionTimer = window.setTimeout(() => {
+          if (transitionId !== memoryTransitionId) return;
+          activeImage.classList.replace("memory-slide-active", "memory-slide-next");
+          activeImage.alt = "";
+          activeImage.setAttribute("aria-hidden", "true");
+          nextImage.classList.replace("memory-slide-next", "memory-slide-active");
+          nextImage.id = "memory-slide-image";
+          activeImage.id = "memory-slide-next";
+          nextImage.removeAttribute("aria-hidden");
+          frame.classList.remove("transitioning");
+        }, 950);
+      };
+      nextImage.id = "memory-slide-next";
+      nextImage.src = scene.src;
+      if (nextImage.complete && nextImage.naturalWidth) {
+        beginTransition();
+      } else {
+        nextImage.addEventListener("load", beginTransition, { once: true });
+        nextImage.addEventListener("error", () => {
+          if (transitionId === memoryTransitionId) showToast("这张回忆暂时没有加载成功。");
+        }, { once: true });
+      }
     }
     memoryScenes.forEach((scene, index) => {
       const dot = document.createElement("button");
@@ -1383,6 +1495,18 @@
     });
     $("#memory-prev").addEventListener("click", () => showMemory(activeMemoryScene - 1));
     $("#memory-next").addEventListener("click", () => showMemory(activeMemoryScene + 1));
+    $("#memory-frame").addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") showMemory(activeMemoryScene - 1);
+      if (event.key === "ArrowRight") showMemory(activeMemoryScene + 1);
+    });
+    let memoryTouchStart = null;
+    $("#memory-frame").addEventListener("pointerdown", event => { memoryTouchStart = event.clientX; });
+    $("#memory-frame").addEventListener("pointerup", event => {
+      if (memoryTouchStart === null) return;
+      const distance = event.clientX - memoryTouchStart;
+      memoryTouchStart = null;
+      if (Math.abs(distance) > 42) showMemory(activeMemoryScene + (distance < 0 ? 1 : -1));
+    });
     $("#memory-play").addEventListener("click", event => {
       const playing = Boolean(memoryTimer);
       if (playing) {
@@ -1635,6 +1759,103 @@
       showToast("愿望券已在这页生成，没有发送到其他地方。");
     });
 
+    const coupleQuizQuestions = [
+      {
+        question: "周末突然空下来，你们最可能？",
+        answers: [
+          { text: "出门散步，顺便买一杯喝的", style: "cozy", response: "散步十分钟，甜品店坐两小时，时间管理很有你们的风格。" },
+          { text: "窝在一起，外卖和电影都安排上", style: "cozy", response: "居家约会也要有仪式感：沙发是头等舱，外卖是机上餐。" },
+          { text: "马上查地图，临时起意去看海", style: "adventure", response: "说走就走很浪漫——只要有一个人记得带充电宝。" }
+        ]
+      },
+      {
+        question: "旅行时发现走错路，第一反应是？",
+        answers: [
+          { text: "拍张照：这条意外路线也得存档", style: "silly", response: "优秀，连迷路都能变成纪念日素材。" },
+          { text: "一个看导航，一个负责看对方", style: "cozy", response: "导航负责找路，你负责让他/她别慌，分工合理。" },
+          { text: "先找吃的，吃饱再研究方向", style: "adventure", response: "方向可以晚点确认，肚子可不能委屈。" }
+        ]
+      },
+      {
+        question: "对方问“你猜我想吃什么”，你会？",
+        answers: [
+          { text: "先报出对方最常点的那一家", style: "cozy", response: "熟悉度已经到菜单背诵级别，店员都想给你颁奖。" },
+          { text: "列出三家，让寿星最终拍板", style: "adventure", response: "选择困难被温柔接管，今天的决策权交得很漂亮。" },
+          { text: "笑着说：提示一下，别让我空腹猜谜", style: "silly", response: "诚实是恋爱的美德，尤其是饿的时候。" }
+        ]
+      },
+      {
+        question: "一起做手工，成品有点歪，你们会？",
+        answers: [
+          { text: "拍照留念：这叫独一份的设计", style: "silly", response: "官方认证：不对称不是失误，是限量款。" },
+          { text: "一起修修补补，慢慢做到满意", style: "cozy", response: "最好的手作说明书：不着急，旁边一直有人。" },
+          { text: "先庆祝完成，再约下一次升级版", style: "adventure", response: "项目复盘暂缓，下一场双人冒险已经排上。" }
+        ]
+      },
+      {
+        question: "今天给对方的浪漫加分项会是？",
+        answers: [
+          { text: "认真听完今天所有的小事", style: "cozy", response: "被记住的日常，就是很稳很稳的浪漫。" },
+          { text: "塞一份小礼物，再假装不经意", style: "silly", response: "惊喜执行力满分，演技还可以继续练习。" },
+          { text: "说走就走，去一个一直想去的地方", style: "adventure", response: "把“有空一起去”改成“我们现在出发”吧。" }
+        ]
+      }
+    ];
+    let coupleQuizIndex = 0;
+    const coupleQuizStyles = { cozy: 0, adventure: 0, silly: 0 };
+    function renderCoupleQuiz() {
+      const question = coupleQuizQuestions[coupleQuizIndex];
+      $("#couple-quiz-progress").textContent = `第 ${coupleQuizIndex + 1} 题 / ${coupleQuizQuestions.length}`;
+      $("#couple-quiz-question").textContent = question.question;
+      $("#couple-quiz-feedback").textContent = "";
+      $("#couple-quiz-next").hidden = true;
+      $("#couple-quiz-next").textContent = coupleQuizIndex === coupleQuizQuestions.length - 1 ? "查看默契报告 ✦" : "下一题 →";
+      $("#couple-quiz-result").hidden = true;
+      $("#couple-quiz-answers").replaceChildren(...question.answers.map(answer => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = answer.text;
+        button.addEventListener("click", () => {
+          $$("#couple-quiz-answers button").forEach(option => { option.disabled = true; });
+          button.classList.add("chosen");
+          coupleQuizStyles[answer.style]++;
+          $("#couple-quiz-feedback").textContent = answer.response;
+          $("#couple-quiz-next").hidden = false;
+        }, { once: true });
+        return button;
+      }));
+    }
+    $("#couple-quiz-next").addEventListener("click", () => {
+      if (coupleQuizIndex < coupleQuizQuestions.length - 1) {
+        coupleQuizIndex++;
+        renderCoupleQuiz();
+        return;
+      }
+      const leadingStyle = Object.keys(coupleQuizStyles).reduce((winner, style) => (
+        coupleQuizStyles[style] > coupleQuizStyles[winner] ? style : winner
+      ), "cozy");
+      const coupleTitles = {
+        cozy: ["沙发和散步都不掉队组合", "把平常日子过成小小纪念日，是你们的隐藏技能。"],
+        adventure: ["地图一摊就出发组合", "下一站去哪不重要，重要的是你们总能把路上的小插曲讲成故事。"],
+        silly: ["同频搞怪双人组", "笑点对上了，迷路和歪手工也都能变成限定回忆。"]
+      };
+      $("#couple-quiz-title").textContent = coupleTitles[leadingStyle][0];
+      $("#couple-quiz-description").textContent = coupleTitles[leadingStyle][1];
+      $("#couple-quiz-answers").replaceChildren();
+      $("#couple-quiz-feedback").textContent = "";
+      $("#couple-quiz-next").hidden = true;
+      $("#couple-quiz-result").hidden = false;
+      $("#couple-quiz-restart").hidden = false;
+      $("#couple-quiz-progress").textContent = "默契报告已生成 ✦";
+    });
+    $("#couple-quiz-restart").addEventListener("click", () => {
+      coupleQuizIndex = 0;
+      Object.keys(coupleQuizStyles).forEach(style => { coupleQuizStyles[style] = 0; });
+      $("#couple-quiz-restart").hidden = true;
+      renderCoupleQuiz();
+    });
+    renderCoupleQuiz();
+
     const rainModal = $("#rain-modal");
     $("#quiz-reopen").addEventListener("click", openGiftQuiz);
     $("#rain-close").addEventListener("click", () => {
@@ -1664,13 +1885,13 @@
       releaseConfetti(35);
     });
 
-    const luluLines = [
-      "生日快乐，别急着老",
-      "蛋糕最大块归你",
-      "金榜题名稳稳的",
-      "今天允许偷懒一下",
-      "愿望有老公一起实现",
-      "每天都要开开心心"
+    const luluMemories = [
+      { src: "assets/fa16012e92cb160030ab85ff29877963.jpg", title: "海边 kiss", note: "下一次看海，还是和你。浪漫不需要预约。" },
+      { src: "assets/031e2341837c5ef908c25f37f4eca13b.jpg", title: "第一次大头贴", note: "四格太少，后面还有好多好多格。" },
+      { src: "assets/ed7b4ff0379ccb0e19b36daf86836471.jpg", title: "KTV 首演", note: "主唱觉得发挥稳定，听众请保持鼓掌。" },
+      { src: "assets/9638f84fa11552569c78d49454af35a6.jpg", title: "DIY 戒指", note: "普通夜晚被我们亲手做成了纪念日。" },
+      { src: "assets/2811878f2cd190b1356820b2ef3fca8b.jpg", title: "一起做陶杯", note: "杯子歪不歪不重要，约会不能少。" },
+      { src: "assets/childhood-doughnut-composite.jpg", title: "甜甜圈小小孩", note: "迟到的生日补给：蛋糕分你一大半。" }
     ];
     let luluSpawned = false;
     let bubblesCollected = 0;
@@ -1684,24 +1905,33 @@
       const field = $("#bubble-field");
       field.innerHTML = "";
       $("#bubble-cake").classList.remove("complete");
-      luluLines.forEach((line, index) => {
+      $("#lulu-button").setAttribute("aria-label", "回忆泡泡正在飘，点击收集完后可以再来一轮");
+      luluMemories.forEach((memory, index) => {
         const bubble = document.createElement("button");
         bubble.className = "talk-bubble";
-        bubble.textContent = line;
-        bubble.style.left = `${8 + (index % 3) * 31}%`;
-        bubble.style.top = `${8 + Math.floor(index / 3) * 48}%`;
+        const image = document.createElement("img");
+        image.src = memory.src;
+        image.alt = "";
+        image.loading = "lazy";
+        const title = document.createElement("strong");
+        title.textContent = memory.title;
+        const note = document.createElement("small");
+        note.textContent = memory.note;
+        bubble.append(image, title, note);
         bubble.style.animationDelay = `${index * 0.13}s, ${index * 0.19}s`;
-        bubble.setAttribute("aria-label", `收集祝福泡泡：${line}`);
+        bubble.setAttribute("aria-label", `收集回忆泡泡：${memory.title}。${memory.note}`);
         bubble.addEventListener("click", () => {
           if (bubble.classList.contains("collected")) return;
           bubble.classList.add("collected");
           bubblesCollected++;
-          showToast(`噜噜吐出一句：${line}`);
-          if (bubblesCollected === luluLines.length) {
+          showToast(`${memory.title}：${memory.note}`);
+          if (bubblesCollected === luluMemories.length) {
             window.setTimeout(() => {
               $("#bubble-cake").classList.add("complete");
               releaseConfetti(35);
-              showToast("所有泡泡都变成了生日蛋糕！");
+              $("#lulu-button").setAttribute("aria-label", "再吐一轮回忆泡泡");
+              luluSpawned = false;
+              showToast("六颗回忆泡泡都收好啦，蛋糕也出现了！");
             }, 420);
           }
         });
@@ -1728,7 +1958,7 @@
       $("#sticker-message").textContent = button.dataset.msg;
       const heart = document.createElement("span");
       heart.className = "kiss-heart";
-      heart.textContent = button.textContent.includes("皮卡丘") ? "⚡" : "♥";
+      heart.textContent = button.textContent.includes("闪电") ? "⚡" : "♥";
       heart.style.left = `${event.clientX}px`;
       heart.style.top = `${event.clientY}px`;
       document.body.append(heart);
@@ -1744,8 +1974,17 @@
       "生日愿望不用排队，寿星优先办理。"
     ];
     let mascotMessageIndex = 0;
-    const showMascotMessage = () => {
-      $("#mascot-message").textContent = mascotMessages[mascotMessageIndex % mascotMessages.length];
+    let mascotPinchIndex = 0;
+    let mascotWasPinched = false;
+    const mascot = $("#mascot-character");
+    const mascotPinchMessages = [
+      "脸颊已成功捏扁 0.3 秒：寿星专属手感，免费续杯。",
+      "今日脸颊手感报告：软乎乎，适合开心一整天。"
+    ];
+    const showMascotMessage = (pinched = false) => {
+      $("#mascot-message").textContent = pinched
+        ? mascotPinchMessages[mascotPinchIndex++ % mascotPinchMessages.length]
+        : mascotMessages[mascotMessageIndex % mascotMessages.length];
       $("#mascot-message").classList.add("show");
       mascotMessageIndex++;
       const star = document.createElement("span");
@@ -1756,8 +1995,18 @@
       $("#mascot-stars").append(star);
       window.setTimeout(() => star.remove(), 800);
     };
-    $("#mascot-character").addEventListener("click", showMascotMessage);
-    $("#mascot-message-next").addEventListener("click", showMascotMessage);
+    mascot.addEventListener("pointerdown", () => {
+      mascotWasPinched = true;
+      mascot.classList.add("squishing");
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(type => {
+      mascot.addEventListener(type, () => mascot.classList.remove("squishing"));
+    });
+    mascot.addEventListener("click", () => {
+      showMascotMessage(mascotWasPinched);
+      mascotWasPinched = false;
+    });
+    $("#mascot-message-next").addEventListener("click", () => showMascotMessage());
     $("#mascot-spin").addEventListener("click", () => {
       $("#mascot-character").animate(
         [{ transform: "rotate(0) scale(1)" }, { transform: "rotate(360deg) scale(1.12)" }, { transform: "rotate(360deg) scale(1)" }],
